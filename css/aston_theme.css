@@ -1,0 +1,156 @@
+/* css/aston_theme.css */
+
+/* 
+ * Aston Martin Theme for AMOC HOME Screen
+ * Applies a luxury, dark-mode, sharp-edged aesthetic based on the official Aston Martin website.
+ * Usage: Add class 'aston-theme' to the body tag and link this stylesheet.
+ */
+
+:root {
+    /* Override primary colors with deep British Racing Green */
+    --primary-color: #004b40;
+    --primary-hover: #00362e;
+    
+    /* Dark mode background and text colors */
+    --aston-bg-dark: #0a0a0a;
+    --aston-bg-card: #141414;
+    --aston-text-light: #f7f7f7;
+    --aston-text-muted: #a0a0a0;
+}
+
+body.aston-theme {
+    background-color: var(--aston-bg-dark) !important;
+    color: var(--aston-text-light) !important;
+    font-family: "Helvetica Neue", Arial, sans-serif; /* Cleaner, modern font fallback */
+}
+
+/* Header Overrides */
+body.aston-theme .header {
+    background-color: var(--aston-bg-dark) !important;
+    border-bottom: 1px solid #333;
+    color: var(--aston-text-light);
+}
+
+body.aston-theme .header__title {
+    color: var(--aston-text-light);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+body.aston-theme .hamburger span {
+    background-color: var(--aston-text-light);
+}
+
+/* Navigation Icons */
+body.aston-theme .pc-nav a {
+    color: var(--aston-text-light);
+}
+
+body.aston-theme .pc-nav a.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+/* Sharp Edges & Whitespace for Cards */
+body.aston-theme .card {
+    border-radius: 0 !important; /* Sharp corners */
+    background-color: var(--aston-bg-card);
+    border: none;
+    box-shadow: none;
+    transition: transform 0.3s ease;
+}
+
+body.aston-theme .card:hover {
+    transform: translateY(-4px);
+}
+
+body.aston-theme .card-img {
+    border-radius: 0 !important; /* Sharp corners */
+}
+
+body.aston-theme .card-title {
+    color: var(--aston-text-light);
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+body.aston-theme .card-meta {
+    color: var(--aston-text-muted);
+}
+
+/* Section Spacing & Titles */
+body.aston-theme .section {
+    padding: 60px 0; /* Richer whitespace */
+    border-bottom: 1px solid #222;
+}
+
+body.aston-theme .section-title {
+    color: var(--aston-text-light);
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-left: 4px solid var(--primary-color);
+    padding-left: 12px;
+    margin-bottom: 30px;
+}
+
+/* News List Overrides */
+body.aston-theme .news-list {
+    background-color: transparent;
+    border: none;
+    border-radius: 0 !important;
+}
+
+body.aston-theme .news-item {
+    border-bottom: 1px solid #333;
+    padding: 16px 0;
+    border-radius: 0 !important;
+}
+
+body.aston-theme .news-item:hover {
+    background-color: #1a1a1a;
+}
+
+body.aston-theme .news-date {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+body.aston-theme .news-title {
+    color: var(--aston-text-light);
+}
+
+/* Links & Arrows */
+body.aston-theme a.text-primary {
+    color: var(--aston-text-light) !important;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+body.aston-theme a.text-primary:hover {
+    color: var(--primary-color) !important;
+}
+
+/* Footer Navigation Overrides */
+body.aston-theme .footer-nav {
+    background-color: var(--aston-bg-card);
+    border-top: 1px solid #333;
+}
+
+body.aston-theme .footer-nav__item i,
+body.aston-theme .footer-nav__item {
+    color: #666;
+}
+
+body.aston-theme .footer-nav__item.active i,
+body.aston-theme .footer-nav__item.active {
+    color: var(--primary-color) !important;
+}
+
+/* PC Side Background Adjustment */
+@media (min-width: 1025px) {
+    html {
+        background-color: #050505 !important;
+    }
+}

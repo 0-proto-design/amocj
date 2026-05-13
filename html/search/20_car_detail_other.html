@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マイカー情報 (佐藤次郎) - AMOC会員サイト</title>
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/common.css">
+    <link rel="stylesheet" href="../../css/member.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-color">
+        <header class="header">
+        <input type="checkbox" id="drawer-check">
+        <label for="drawer-check" class="hamburger">
+            <span></span>
+            <span></span>
+        </label>
+        <nav class="drawer-menu">
+            <ul>
+                <li><a href="../home/06_home.html"><i class="fa-solid fa-house" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>HOME</a></li>
+                <li><a href="../album/21_album_list.html"><i class="fa-solid fa-camera" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>アルバム</a></li>
+                <li><a href="../board/26_category_list.html"><i class="fa-solid fa-comments" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>掲示板</a></li>
+                <li><a href="../search/18_search_top.html"><i class="fa-solid fa-magnifying-glass" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>検索</a></li>
+                <li><a href="../member/07_mypage.html"><i class="fa-solid fa-user" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>マイページ</a></li>
+                <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdr3CRaav_6of1nap0Kqz7N19qOx1hWRCr9FX1vVh30RVUd9A/viewform" target="_blank"><i class="fa-solid fa-envelope" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>お問い合わせ</a></li>
+                <li><a href="../member/12_settings.html"><i class="fa-solid fa-gear" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>設定</a></li>
+                <li><a href="../auth/01_login.html"><i class="fa-solid fa-right-from-bracket" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>ログアウト</a></li>
+                <li><a href="https://amocj.org/" target="_blank"><i class="fa-solid fa-globe" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>AMOC/J Webサイト</a></li>
+            </ul>
+        </nav>
+        <h1 class="header__title" style="font-size: 1.1rem;">AMOC/J Members</h1>
+        <div style="display: flex; gap: 16px; align-items: center;">
+            <a href="../home/16_notification.html" style="color: white; position: relative; text-decoration: none; font-size: 1.2rem;">
+                <i class="fa-solid fa-bell"></i>
+            </a>
+            
+        </div>
+    </header>
+
+    <div style="background-color: var(--white);">
+        <h2 class="page-title" style="margin: 0 16px; padding: 16px 0 8px; font-size: 1.2rem; font-weight: bold; color: var(--primary-color); border-bottom: 2px solid var(--primary-color);">マイカー情報</h2>
+        <div class="breadcrumb" style="padding: 8px 16px; font-size: 0.85rem; color: var(--text-sub); display: flex; align-items: center; gap: 8px;">
+            <a href="../home/06_home.html" style="color: var(--primary-color); text-decoration: none;"><i class="fa-solid fa-house"></i> HOME</a>
+            <span>&gt;</span>
+            <a href="../search/18_search_top.html" style="color: var(--primary-color); text-decoration: none;">検索</a>
+            <span>&gt;</span>
+            <a href="#" style="color: var(--primary-color); text-decoration: none; font-weight: bold; pointer-events: none;">マイカー情報</a>
+        </div>
+    </div>
+<div class="container" style="padding: 0; background-color: var(--white); padding-bottom: 80px;">
+        
+        <div class="car-gallery" style="margin-bottom: 0;">
+            <div class="car-main-img placeholder-img" style="cursor: pointer; padding: 0; border: none; background: none;" onclick="openImageModal(this);">
+                <img src="../../img/mycar/Vantage-main.jpg" alt="メイン画像" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+            </div>
+            
+            <div class="car-sub-images mt-1">
+                <div class="placeholder-img car-sub-img" style="cursor: pointer; padding: 0; border: none; background: none;" onclick="openImageModal(this);">
+                    <img src="../../img/mycar/Vantage-image1.jpg" alt="画像1" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                </div>
+                <div class="placeholder-img car-sub-img" style="cursor: pointer; padding: 0; border: none; background: none;" onclick="openImageModal(this);">
+                    <img src="../../img/mycar/Vantage-image2.jpg" alt="画像2" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                </div>
+            </div>
+
+            <!-- オーナー情報へのリンク -->
+            <a href="19_user_detail.html" style="display: flex; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--border-color); text-decoration: none; color: inherit;">
+                <img src="../../img/user/sato_jiro.png" alt="佐藤 次郎" style="width: 32px; height: 32px; border-radius: 50%; margin-right: 12px; object-fit: cover;">
+                <span class="font-bold">オーナー: 佐藤 次郎</span>
+            </a>
+
+            <div class="car-info-list mt-2">
+                <div class="car-info-item">
+                    <div class="car-info-label">車種</div>
+                    <div class="car-info-value">Vantage</div>
+                </div>
+                <div class="car-info-item">
+                    <div class="car-info-label">年式</div>
+                    <div class="car-info-value">2020年</div>
+                </div>
+                <div class="car-info-item">
+                    <div class="car-info-label">シャーシナンバー</div>
+                    <div class="car-info-value">SCFAAM987654321</div>
+                </div>
+                <div class="car-info-item">
+                    <div class="car-info-label">エンジンナンバー</div>
+                    <div class="car-info-value">AM08/11111</div>
+                </div>
+                <div class="car-info-item">
+                    <div class="car-info-label">ボディカラー</div>
+                    <div class="car-info-value">シルバーバーチ</div>
+                </div>
+                <div class="car-info-item">
+                    <div class="car-info-label">ハンドル</div>
+                    <div class="car-info-value">左</div>
+                </div>
+                <div class="car-info-item">
+                    <div class="car-info-label">トランスミッション</div>
+                    <div class="car-info-value">AT</div>
+                </div>
+            </div>
+
+            <div class="mt-3">
+                <div class="font-bold mb-1" style="font-size: 0.95rem;">車両説明</div>
+                <p class="text-sm" style="line-height: 1.8;">
+                    ボディカラーはシルバーバーチです。週末のドライブを楽しんでいます。
+                </p>
+            </div>
+        </div>
+
+        
+    </div>
+    </div>
+
+    <!-- 画像拡大モーダル -->
+    <div id="image-modal" style="display: none; position: fixed; inset: 0; margin: 0 auto; max-width: 480px; background-color: #000; z-index: 1000; flex-direction: column;" onclick="showModalUI()" onmousemove="showModalUI()" ontouchstart="showModalUI()">
+        <div class="modal-ui-element" style="display: flex; justify-content: space-between; align-items: center; padding: 16px; transition: opacity 0.3s ease;">
+            <button onclick="closeImageModal()" style="color: white; font-size: 2rem; background: none; border: none; cursor: pointer; line-height: 1;">&times;</button>
+            <button onclick="saveModalImage()" style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.4); color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; cursor: pointer; display: flex; align-items: center; gap: 5px; backdrop-filter: blur(4px);">
+                <i class="fa-solid fa-download"></i> 画像を保存
+            </button>
+        </div>
+        <div style="flex-grow: 1; display: flex; justify-content: center; align-items: center; padding: 0 0 16px; position: relative;" onclick="showModalUI()">
+            <button id="modal-prev-btn" class="modal-ui-element" onclick="changeModalImage(-1); event.stopPropagation();" style="position: absolute; left: 16px; background: rgba(0,0,0,0.5); border: none; color: white; border-radius: 50%; width: 44px; height: 44px; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; z-index: 10; cursor: pointer; transition: opacity 0.3s ease;"><i class="fa-solid fa-chevron-left"></i></button>
+            <img id="modal-img" src="" alt="画像拡大" style="width: 100%; max-height: 75vh; object-fit: contain;">
+            <button id="modal-next-btn" class="modal-ui-element" onclick="changeModalImage(1); event.stopPropagation();" style="position: absolute; right: 16px; background: rgba(0,0,0,0.5); border: none; color: white; border-radius: 50%; width: 44px; height: 44px; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; z-index: 10; cursor: pointer; transition: opacity 0.3s ease;"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div id="modal-counter" class="modal-ui-element" style="padding: 16px; text-align: center; color: rgba(255,255,255,0.7); font-size: 1rem; font-weight: bold; margin-bottom: 24px; transition: opacity 0.3s ease;">1 / 1</div>
+        <!-- 保存完了トースト -->
+        <div id="modal-toast" style="position:fixed; bottom: 80px; left:50%; transform:translate(-50%, 20px); background:rgba(30,30,30,0.92); color:#fff; padding:12px 24px; border-radius:24px; font-size:0.9rem; z-index:1100; opacity:0; transition:opacity 0.3s, transform 0.3s; pointer-events:none; white-space:nowrap;"></div>
+    </div>
+    <script>
+        let currentModalImages = [];
+        let currentModalIndex = 0;
+        let modalUiTimeout = null;
+
+        function showModalUI() {
+            const uiElements = document.querySelectorAll('.modal-ui-element');
+            uiElements.forEach(el => {
+                if (el.style.display !== 'none') {
+                    el.style.opacity = '1';
+                    el.style.pointerEvents = 'auto';
+                }
+            });
+            hideModalUIAfterDelay();
+        }
+
+        function hideModalUI() {
+            const uiElements = document.querySelectorAll('.modal-ui-element');
+            uiElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.pointerEvents = 'none';
+            });
+        }
+
+        function hideModalUIAfterDelay() {
+            if (modalUiTimeout) clearTimeout(modalUiTimeout);
+            modalUiTimeout = setTimeout(hideModalUI, 1500);
+        }
+
+        function openImageModal(element) {
+            currentModalImages = Array.from(document.querySelectorAll('[onclick*="openImageModal"] img, .placeholder-img img, img[onclick*="openImageModal"]')).filter(img => img.src);
+            if (currentModalImages.length === 0) return;
+
+            const targetImg = element.tagName === 'IMG' ? element : element.querySelector('img');
+            if (!targetImg) return;
+            
+            currentModalIndex = currentModalImages.findIndex(img => img.src === targetImg.src);
+            if (currentModalIndex === -1) currentModalIndex = 0;
+
+            updateModalUI();
+            document.getElementById('image-modal').style.display = 'flex';
+            showModalUI();
+        }
+
+        function updateModalUI() {
+            const modalImg = document.getElementById('modal-img');
+            modalImg.src = currentModalImages[currentModalIndex].src;
+
+            const counter = document.getElementById('modal-counter');
+            if (counter) {
+                counter.textContent = (currentModalIndex + 1) + ' / ' + currentModalImages.length;
+            }
+
+            const prevBtn = document.getElementById('modal-prev-btn');
+            const nextBtn = document.getElementById('modal-next-btn');
+            if (prevBtn) {
+                prevBtn.style.display = currentModalIndex > 0 ? 'flex' : 'none';
+            }
+            if (nextBtn) {
+                nextBtn.style.display = currentModalIndex < currentModalImages.length - 1 ? 'flex' : 'none';
+            }
+            showModalUI();
+        }
+
+        function changeModalImage(direction) {
+            const newIndex = currentModalIndex + direction;
+            if (newIndex >= 0 && newIndex < currentModalImages.length) {
+                currentModalIndex = newIndex;
+                updateModalUI();
+            }
+        }
+
+        function closeImageModal() {
+            document.getElementById('image-modal').style.display = 'none';
+            if (modalUiTimeout) clearTimeout(modalUiTimeout);
+        }
+
+        function saveModalImage() {
+            const toast = document.getElementById('modal-toast');
+            toast.textContent = '保存完了';
+            toast.style.opacity = '1';
+            toast.style.transform = 'translate(-50%, 0)';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translate(-50%, 20px)';
+            }, 2500);
+        }
+    </script>
+    <!-- SP固定フッター --> 
+    <nav class="footer-nav"> 
+        <a href="../home/06_home.html" class="footer-nav__item"> 
+            <div class="footer-nav__icon"><i class="fa-solid fa-house" style="color: var(--primary-color);"></i></div> 
+            <span>HOME</span> 
+        </a> 
+        <a href="../album/21_album_list.html" class="footer-nav__item"> 
+            <div class="footer-nav__icon"><i class="fa-solid fa-camera" style="color: var(--primary-color);"></i></div> 
+            <span>アルバム</span> 
+        </a> 
+        <a href="../board/26_category_list.html" class="footer-nav__item"> 
+            <div class="footer-nav__icon"><i class="fa-solid fa-comments" style="color: var(--primary-color);"></i></div> 
+            <span>掲示板</span> 
+        </a> 
+        <a href="../search/18_search_top.html" class="footer-nav__item active"> 
+            <div class="footer-nav__icon"><i class="fa-solid fa-magnifying-glass" style="color: var(--primary-color);"></i></div> 
+            <span>検索</span> 
+        </a> 
+        <a href="../member/07_mypage.html" class="footer-nav__item"> 
+            <div class="footer-nav__icon"><i class="fa-solid fa-user" style="color: var(--primary-color);"></i></div> 
+            <span>マイページ</span> 
+        </a> 
+    </nav>
+</body>
+</html>

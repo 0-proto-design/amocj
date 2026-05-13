@@ -1,0 +1,264 @@
+/* css/album.css */
+
+/* Filter chip styles matching search UI */
+.filter-bar {
+    display: flex;
+    overflow-x: auto;
+    padding: 16px;
+    gap: 8px;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border-color);
+    -webkit-overflow-scrolling: touch;
+}
+.filter-bar::-webkit-scrollbar {
+    display: none;
+}
+.filter-chip {
+    padding: 6px 16px;
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--text-main);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.filter-chip.active {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+}
+
+/* トースト通知 */
+#save-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ダウンロード選択モード: チェック済み画像のハイライト */
+.dl-item:has(.dl-checkbox:checked)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(23, 102, 94, 0.25);
+    border: 2px solid var(--primary-color);
+    pointer-events: none;
+    z-index: 6;
+}
+
+/* ダウンロード選択モード: チェックボックスのスタイル調整 */
+.dl-checkbox {
+    accent-color: var(--primary-color);
+}
+
+
+.album-header {
+    background-color: var(--white);
+    padding: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.album-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+}
+
+.album-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    overflow: hidden;
+    color: inherit;
+    text-decoration: none;
+}
+
+.album-card-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    background-color: #ddd;
+}
+
+.album-card-body {
+    padding: 16px;
+}
+
+.album-card-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.album-card-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-sub);
+}
+
+/* アルバム詳細 タブ */
+.tabs {
+    display: flex;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab {
+    flex: 1;
+    text-align: center;
+    padding: 12px 0;
+    font-weight: bold;
+    color: var(--text-sub);
+    cursor: pointer;
+}
+
+.tab:nth-child(1) {
+    flex: 0.8;
+}
+
+.tab:nth-child(2),
+.tab:nth-child(3) {
+    flex: 1.1;
+}
+
+.tab.active {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+/* 画像グリッド */
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+}
+
+.image-item {
+    position: relative;
+    aspect-ratio: 1/1;
+    background-color: #ddd;
+}
+
+.image-item-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* お気に入りハートボタン */
+.fav-btn {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.45);
+    color: #fff;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 5;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.35);
+    transition: color 0.2s, background 0.2s, transform 0.15s;
+    padding: 0;
+    line-height: 1;
+}
+
+.fav-btn:hover {
+    transform: scale(1.15);
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.fav-btn.fav-active {
+    color: #e53935;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.image-item-check {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    background-color: rgba(255,255,255,0.8);
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    display: none;
+}
+
+.image-item.selected .image-item-check {
+    display: block;
+    background-color: var(--primary-color);
+}
+
+.image-item.selected .image-item-check::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 8px;
+    width: 4px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* 浮き出しアクションバー */
+.action-bar-bottom {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    max-width: 480px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--white);
+    padding: 16px;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    z-index: 101;
+}
+
+/* モーダル画像 */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    max-width: 480px;
+    left: 50%;
+    transform: translateX(-50%);
+    height: 100%;
+    background-color: #000;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px;
+    color: white;
+}
+
+.modal-content {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}

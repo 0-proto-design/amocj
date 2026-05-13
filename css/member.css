@@ -1,0 +1,200 @@
+/* css/member.css */
+
+/* プロフィール情報 */
+.profile-header {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.profile-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: #ddd;
+    margin-right: 16px;
+    flex-shrink: 0;
+}
+
+.profile-info {
+    flex-grow: 1;
+}
+
+.profile-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.profile-intro {
+    font-size: 0.9rem;
+    color: var(--text-sub);
+}
+
+/* マイカーギャラリー */
+.car-gallery {
+    padding: 16px;
+    background-color: var(--white);
+    margin-bottom: 16px;
+}
+
+.car-main-img {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    background-color: #ddd;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.car-sub-images {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.car-sub-img {
+    width: 100%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    background-color: #ddd;
+    border-radius: 4px;
+}
+
+.car-info-list {
+    margin-top: 16px;
+}
+
+.car-info-item {
+    display: flex;
+    padding: 8px 0;
+    border-bottom: 1px dotted var(--border-color);
+    gap: 16px;
+}
+
+.car-info-label {
+    width: 130px;
+    font-weight: bold;
+    color: var(--text-sub);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.car-info-value {
+    flex-grow: 1;
+    font-size: 0.9rem;
+}
+
+/* メニューリスト (設定など) */
+.menu-list {
+    background-color: var(--white);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item-text {
+    font-size: 1rem;
+    color: var(--text-main);
+}
+
+.menu-item-arrow {
+    color: var(--text-sub);
+}
+
+/* トグルスイッチ */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 48px;
+    height: 24px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 24px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+input:checked + .toggle-slider {
+    background-color: var(--primary-color);
+}
+
+input:checked + .toggle-slider:before {
+    transform: translateX(24px);
+}
+
+/* ユーザーリスト（お気に入りなど） */
+.user-list-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.user-list-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 12px;
+}
+
+.user-list-name {
+    flex-grow: 1;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.user-list-car {
+    width: 60px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* お気に入りボタン */
+.btn-favorite {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #ffd700; /* お気に入りカラー */
+}

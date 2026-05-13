@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>カテゴリー一覧 - AMOC会員サイト</title>
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/common.css">
+    <link rel="stylesheet" href="../../css/board.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        function switchBoardTab(tabName) {
+            document.getElementById('tab-category').classList.remove('active');
+            document.getElementById('tab-category').style.fontWeight = 'normal';
+            document.getElementById('tab-category').style.color = 'var(--text-sub)';
+            document.getElementById('tab-category').style.borderBottom = '2px solid transparent';
+            
+            document.getElementById('tab-all').classList.remove('active');
+            document.getElementById('tab-all').style.fontWeight = 'normal';
+            document.getElementById('tab-all').style.color = 'var(--text-sub)';
+            document.getElementById('tab-all').style.borderBottom = '2px solid transparent';
+            
+            document.getElementById('content-category').style.display = 'none';
+            document.getElementById('content-all').style.display = 'none';
+            
+            const activeTab = document.getElementById('tab-' + tabName);
+            activeTab.classList.add('active');
+            activeTab.style.fontWeight = 'bold';
+            activeTab.style.color = 'var(--primary-color)';
+            activeTab.style.borderBottom = '2px solid var(--primary-color)';
+            
+            document.getElementById('content-' + tabName).style.display = 'block';
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('tab') === 'all') {
+                switchBoardTab('all');
+            }
+        });
+    </script>
+</head>
+<body class="bg-color">
+        <header class="header">
+        <input type="checkbox" id="drawer-check">
+        <label for="drawer-check" class="hamburger">
+            <span></span>
+            <span></span>
+        </label>
+        <nav class="drawer-menu">
+            <ul>
+                <li><a href="../home/06_home.html"><i class="fa-solid fa-house" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>HOME</a></li>
+                <li><a href="../album/21_album_list.html"><i class="fa-solid fa-camera" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>アルバム</a></li>
+                <li><a href="../board/26_category_list.html"><i class="fa-solid fa-comments" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>掲示板</a></li>
+                <li><a href="../search/18_search_top.html"><i class="fa-solid fa-magnifying-glass" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>検索</a></li>
+                <li><a href="../member/07_mypage.html"><i class="fa-solid fa-user" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>マイページ</a></li>
+                <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdr3CRaav_6of1nap0Kqz7N19qOx1hWRCr9FX1vVh30RVUd9A/viewform" target="_blank"><i class="fa-solid fa-envelope" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>お問い合わせ</a></li>
+                <li><a href="../member/12_settings.html"><i class="fa-solid fa-gear" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>設定</a></li>
+                <li><a href="../auth/01_login.html"><i class="fa-solid fa-right-from-bracket" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>ログアウト</a></li>
+                <li><a href="https://amocj.org/" target="_blank"><i class="fa-solid fa-globe" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>AMOC/J Webサイト</a></li>
+            </ul>
+        </nav>
+        <h1 class="header__title" style="font-size: 1.1rem;">AMOC/J Members</h1>
+        <div style="display: flex; gap: 16px; align-items: center;">
+            <a href="../home/16_notification.html" style="color: white; position: relative; text-decoration: none; font-size: 1.2rem;">
+                <i class="fa-solid fa-bell"></i>
+            </a>
+            
+        </div>
+    </header>
+
+    <div style="background-color: var(--white);">
+        <h2 class="page-title" style="margin: 0 16px; padding: 16px 0 8px; font-size: 1.2rem; font-weight: bold; color: var(--primary-color); border-bottom: 2px solid var(--primary-color);">交流掲示板</h2>
+        <div class="breadcrumb" style="padding: 8px 16px; font-size: 0.85rem; color: var(--text-sub); display: flex; align-items: center; gap: 8px;">
+            <a href="../home/06_home.html" style="color: var(--primary-color); text-decoration: none;"><i class="fa-solid fa-house"></i> HOME</a>
+            <span>&gt;</span>
+            <a href="#" style="color: var(--primary-color); text-decoration: none; font-weight: bold; pointer-events: none;">交流掲示板</a>
+        </div>
+    </div>
+<div class="container" style="padding: 0; padding-bottom: 80px;">
+        
+        <div style="padding: 12px 16px; background-color: var(--white);">
+            <div style="display: flex; gap: 8px; width: 100%;">
+                <input type="text" class="form-input" style="padding: 8px 12px; flex: 1; min-width: 0;" placeholder="フリーワード検索">
+                <button class="btn btn--primary" style="width: auto; padding: 6px 16px; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; flex-shrink: 0;"><span>検索</span><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+        </div>
+
+        <!-- タブUI -->
+        <div style="background-color: var(--white); padding: 0 16px;">
+            <div class="tabs" style="display: flex; border-bottom: 1px solid var(--border-color); margin-bottom: 16px;">
+                <div id="tab-category" class="tab active" style="flex: 1; text-align: center; padding: 12px 16px; font-weight: bold; color: var(--primary-color); border-bottom: 2px solid var(--primary-color); cursor: pointer;" onclick="switchBoardTab('category')">カテゴリー別</div>
+                <div id="tab-all" class="tab" style="flex: 1; text-align: center; padding: 12px 16px; color: var(--text-sub); border-bottom: 2px solid transparent; cursor: pointer;" onclick="switchBoardTab('all')">全て</div>
+            </div>
+        </div>
+
+        <div id="content-category" style="display: block;">
+            <div class="category-list">
+            <a href="27_thread_list.html" class="category-item">
+                <img src="../../img/keijiban/car.jpg" alt="車両販売" class="category-icon" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; flex-shrink: 0;">
+                <div class="category-info">
+                    <div class="category-title">車両販売</div>
+                    <div class="category-meta">トピック数: 15</div>
+                </div>
+                <div class="category-arrow">→</div>
+            </a>
+            
+            <a href="27_thread_list.html" class="category-item">
+                <img src="../../img/keijiban/parts.jpg" alt="パーツ販売" class="category-icon" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; flex-shrink: 0;">
+                <div class="category-info">
+                    <div class="category-title">パーツ販売・交換</div>
+                    <div class="category-meta">トピック数: 42</div>
+                </div>
+                <div class="category-arrow">→</div>
+            </a>
+            
+            <a href="27_thread_list.html" class="category-item">
+                <img src="../../img/keijiban/maintenance.jpg" alt="メンテナンス情報" class="category-icon" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; flex-shrink: 0;">
+                <div class="category-info">
+                    <div class="category-title">メンテナンス情報</div>
+                    <div class="category-meta">トピック数: 86</div>
+                </div>
+                <div class="category-arrow">→</div>
+            </a>
+            
+            <a href="27_thread_list.html" class="category-item">
+                <img src="../../img/keijiban/talk.jpg" alt="雑談" class="category-icon" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; flex-shrink: 0;">
+                <div class="category-info">
+                    <div class="category-title">雑談・その他</div>
+                    <div class="category-meta">トピック数: 120</div>
+                </div>
+                <div class="category-arrow">→</div>
+            </a>
+            </div>
+        </div>
+
+        <div id="content-all" style="display: none;">
+            <div class="thread-list">
+                <a href="30_thread_detail.html" class="thread-item">
+                    <div><span style="background-color: white; color: var(--primary-color); padding: 2px 4px 2px 0px; margin-left: 0; border-radius: 4px; font-size: 0.7rem; font-weight: bold; margin-bottom: 4px; display: inline-block;">パーツ販売・交換</span></div>
+                    <div class="thread-title">DB11用 純正20インチホイール 4本セット 譲ります</div>
+                    <div class="thread-meta">
+                        <span><i class="fa-solid fa-user"></i> 山田 太郎</span>
+                        <span>1時間前 | <i class="fa-solid fa-comments" style="color: var(--primary-color);"></i> 3</span>
+                    </div>
+                </a>
+
+                <a href="30_thread_detail.html" class="thread-item">
+                    <div><span style="background-color: white; color: var(--primary-color); padding: 2px 4px 2px 0px; margin-left: 0; border-radius: 4px; font-size: 0.7rem; font-weight: bold; margin-bottom: 4px; display: inline-block;">雑談・その他</span></div>
+                    <div class="thread-title">次期モデルの噂について語りましょう</div>
+                    <div class="thread-meta">
+                        <span><i class="fa-solid fa-user"></i> 鈴木 一郎</span>
+                        <span>昨日 | <i class="fa-solid fa-comments" style="color: var(--primary-color);"></i> 12</span>
+                    </div>
+                </a>
+
+                <a href="30_thread_detail.html" class="thread-item">
+                    <div><span style="background-color: white; color: var(--primary-color); padding: 2px 4px 2px 0px; margin-left: 0; border-radius: 4px; font-size: 0.7rem; font-weight: bold; margin-bottom: 4px; display: inline-block;">メンテナンス情報</span></div>
+                    <div class="thread-title">車検費用の目安を教えてください</div>
+                    <div class="thread-meta">
+                        <span><i class="fa-solid fa-user"></i> 高橋 花子</span>
+                        <span>昨日 | <i class="fa-solid fa-comments" style="color: var(--primary-color);"></i> 5</span>
+                    </div>
+                </a>
+                
+                <a href="30_thread_detail.html" class="thread-item">
+                    <div><span style="background-color: white; color: var(--primary-color); padding: 2px 4px 2px 0px; margin-left: 0; border-radius: 4px; font-size: 0.7rem; font-weight: bold; margin-bottom: 4px; display: inline-block;">車両販売</span></div>
+                    <div class="thread-title">Vantage V8 (2019年モデル) 譲渡の相談</div>
+                    <div class="thread-meta">
+                        <span><i class="fa-solid fa-user"></i> 佐藤 次郎</span>
+                        <span>2日前 | <i class="fa-solid fa-comments" style="color: var(--primary-color);"></i> 1</span>
+                    </div>
+                </a>
+                
+                <a href="30_thread_detail.html" class="thread-item">
+                    <div><span style="background-color: white; color: var(--primary-color); padding: 2px 4px 2px 0px; margin-left: 0; border-radius: 4px; font-size: 0.7rem; font-weight: bold; margin-bottom: 4px; display: inline-block;">パーツ販売・交換</span></div>
+                    <div class="thread-title">DBX 純正フロアマット（未使用品）</div>
+                    <div class="thread-meta">
+                        <span><i class="fa-solid fa-user"></i> 田中 三郎</span>
+                        <span>3日前 | <i class="fa-solid fa-comments" style="color: var(--primary-color);"></i> 8</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        
+    </div>
+
+    <!-- 投稿ボタン -->
+    <a href="28_thread_create.html" class="floating-btn" style="width: auto; height: 48px; padding: 0 20px; border-radius: 24px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.95rem; font-weight: bold; text-decoration: none;">
+        <i class="fa-solid fa-pen"></i>
+        <span>トピック作成</span>
+    </a>
+
+    <!-- SP固定フッター -->
+    <nav class="footer-nav">
+        <a href="../home/06_home.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-house" style="color: var(--primary-color);"></i></div>
+            <span>HOME</span>
+        </a>
+
+        <a href="../album/21_album_list.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-camera" style="color: var(--primary-color);"></i></div>
+            <span>アルバム</span>
+        </a>
+
+        <a href="../board/26_category_list.html" class="footer-nav__item active">
+            <div class="footer-nav__icon"><i class="fa-solid fa-comments" style="color: var(--primary-color);"></i></div>
+            <span>掲示板</span>
+        </a>
+
+        <a href="../search/18_search_top.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-magnifying-glass" style="color: var(--primary-color);"></i></div>
+            <span>検索</span>
+        </a>
+        <a href="../member/07_mypage.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-user" style="color: var(--primary-color);"></i></div>
+            <span>マイページ</span>
+        </a>
+    </nav>
+</body>
+</html>

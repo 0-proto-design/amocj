@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>マイページ - AMOC会員サイト</title>
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/common.css">
+    <link rel="stylesheet" href="../../css/member.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-color">
+        <header class="header">
+        <input type="checkbox" id="drawer-check">
+        <label for="drawer-check" class="hamburger">
+            <span></span>
+            <span></span>
+        </label>
+        <nav class="drawer-menu">
+            <ul>
+                <li><a href="../home/06_home.html"><i class="fa-solid fa-house" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>HOME</a></li>
+                <li><a href="../album/21_album_list.html"><i class="fa-solid fa-camera" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>アルバム</a></li>
+                <li><a href="../board/26_category_list.html"><i class="fa-solid fa-comments" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>掲示板</a></li>
+                <li><a href="../search/18_search_top.html"><i class="fa-solid fa-magnifying-glass" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>検索</a></li>
+                <li><a href="07_mypage.html"><i class="fa-solid fa-user" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>マイページ</a></li>
+                <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdr3CRaav_6of1nap0Kqz7N19qOx1hWRCr9FX1vVh30RVUd9A/viewform" target="_blank"><i class="fa-solid fa-envelope" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>お問い合わせ</a></li>
+                <li><a href="../member/12_settings.html"><i class="fa-solid fa-gear" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>設定</a></li>
+                <li><a href="../auth/01_login.html"><i class="fa-solid fa-right-from-bracket" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>ログアウト</a></li>
+                <li><a href="https://amocj.org/" target="_blank"><i class="fa-solid fa-globe" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>AMOC/J Webサイト</a></li>
+            </ul>
+        </nav>
+        <h1 class="header__title" style="font-size: 1.1rem;">AMOC/J Members</h1>
+        <div style="display: flex; gap: 16px; align-items: center;">
+            <a href="../home/16_notification.html" style="color: white; position: relative; text-decoration: none; font-size: 1.2rem;">
+                <i class="fa-solid fa-bell"></i>
+            </a>
+            
+        </div>
+    </header>
+
+    <div style="background-color: var(--white);">
+        <h2 class="page-title" style="margin: 0 16px; padding: 16px 0 8px; font-size: 1.2rem; font-weight: bold; color: var(--primary-color); border-bottom: 2px solid var(--primary-color);">マイページ</h2>
+        <div class="breadcrumb" style="padding: 8px 16px; font-size: 0.85rem; color: var(--text-sub); display: flex; align-items: center; gap: 8px;">
+            <a href="../home/06_home.html" style="color: var(--primary-color); text-decoration: none;"><i class="fa-solid fa-house"></i> HOME</a>
+            <span>&gt;</span>
+            <a href="#" style="color: var(--primary-color); text-decoration: none; font-weight: bold; pointer-events: none;">マイページ</a>
+        </div>
+    </div>
+<div class="container" style="padding: 0; padding-bottom: 80px;">
+        
+        <!-- カバー写真 -->
+        <div style="height: 160px; background-image: url('../../img/mycar/DB11-main.jpg'); background-color: var(--border-color); background-size: cover; background-position: center; position: relative; margin-bottom: 40px;">
+            <img src="../../img/user/yamada_taro.png" alt="山田 太郎" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; position: absolute; bottom: -40px; left: 16px; border: 4px solid var(--white); box-shadow: 0 2px 4px rgba(0,0,0,0.1); background-color: var(--white);">
+        </div>
+        
+        <!-- プロフィール -->
+        <div class="profile-header mb-1" style="border-bottom: none; display: flex; flex-direction: column; align-items: flex-start; padding-top: 0;">
+            <div class="profile-info" style="width: 100%;">
+                <div class="profile-name" style="display: flex; flex-direction: column;">
+                    <div style="font-size: 0.85rem; color: var(--primary-color); font-weight: bold; margin-bottom: 4px;">東京支部長</div>
+                    <div style="font-size: 0.75rem; color: var(--text-sub); margin-bottom: 2px;">やまだ たろう</div>
+                    <div style="display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;">
+                        <span style="font-size: 1.3rem; font-weight: bold;">山田 太郎</span>
+                        <span style="font-size: 0.9rem; color: var(--text-sub);">（たろー）</span>
+                    </div>
+                    <div style="font-size: 0.85rem; color: var(--text-sub); margin-top: 4px;">生年月日：1980年01月01日</div>
+                </div>
+                <div class="profile-intro" style="margin-top: 8px;">
+                    アストンマーティンの魅力を語り合いたいです。都内近郊のツーリングに参加希望です。
+                </div>
+            </div>
+        </div>
+
+        <div style="margin: 0 16px 20px; padding: 16px; background-color: #f8f9fa; border-radius: 12px; display: flex; flex-direction: column; gap: 12px; color: var(--text-main); font-size: 0.85rem;">
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <div style="width: 28px; height: 28px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); flex-shrink: 0;">
+                    <i class="fa-solid fa-calendar-days" style="color: var(--primary-color); font-size: 0.8rem;"></i>
+                </div>
+                <span>2023年04月 入会（2年11ヶ月）</span>
+            </div>
+
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <div style="width: 28px; height: 28px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); flex-shrink: 0;">
+                    <i class="fa-solid fa-phone" style="color: var(--primary-color); font-size: 0.8rem;"></i>
+                </div>
+                <a href="tel:090-1234-5678" style="color: var(--text-main); text-decoration: none;">090-1234-5678</a>
+            </div>
+
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <div style="width: 28px; height: 28px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); flex-shrink: 0;">
+                    <i class="fa-solid fa-envelope" style="color: var(--primary-color); font-size: 0.8rem;"></i>
+                </div>
+                <a href="mailto:example@amoc.jp" style="color: var(--text-main); text-decoration: none; word-break: break-all;">example@amoc.jp</a>
+            </div>
+
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <div style="width: 28px; height: 28px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); flex-shrink: 0;">
+                    <i class="fa-solid fa-link" style="color: var(--primary-color); font-size: 0.8rem;"></i>
+                </div>
+                <div style="display: flex; gap: 12px; align-items: center;">
+                    <a href="#" style="color: #00C300; font-size: 1.4rem; text-decoration: none; transition: opacity 0.2s;" onmouseover="this.style.opacity=0.7" onmouseout="this.style.opacity=1" title="LINE"><i class="fa-brands fa-line"></i></a>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <div style="width: 28px; height: 28px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); flex-shrink: 0;">
+                    <i class="fa-solid fa-building" style="color: var(--primary-color); font-size: 0.8rem;"></i>
+                </div>
+                <div style="line-height: 1.3;">
+                    <div style="font-weight: 500;">株式会社AMOC</div>
+                    <a href="https://example.com" target="_blank" style="color: var(--primary-color); text-decoration: none; font-size: 0.75rem; word-break: break-all;">https://example.com</a>
+                </div>
+            </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; padding: 0 16px;">
+            <a href="08_profile_edit.html" class="btn btn--secondary" style="width: 100%; padding: 10px 0; font-size: 0.95rem; text-align: center; box-sizing: border-box;">プロフィール編集</a>
+            <div style="display: flex; gap: 8px;">
+                <a href="17_favorite_list.html" class="btn btn--outline" style="flex: 1; padding: 10px 0; font-size: 0.85rem; border: 1px solid var(--primary-color); color: var(--primary-color); text-decoration: none; display: flex; align-items: center; justify-content: center; box-sizing: border-box;">
+                    <i class="fa-solid fa-camera" style="margin-right: 6px;"></i> <span>お気に入り画像</span>
+                </a>
+                <a href="17_favorite_user_list.html" class="btn btn--outline" style="flex: 1; padding: 10px 0; font-size: 0.85rem; border: 1px solid var(--primary-color); color: var(--primary-color); text-decoration: none; display: flex; align-items: center; justify-content: center; box-sizing: border-box;">
+                    <i class="fa-solid fa-user" style="margin-right: 6px;"></i> <span>お気に入り会員</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- マイカー情報 -->
+        <div style="padding: 0 16px; display: flex; justify-content: space-between; align-items: center;" class="mb-1">
+            <h2 style="font-size: 1.1rem; color: var(--primary-color);">マイカー情報</h2>
+            <a href="09_car_register.html" class="btn btn--primary text-sm" style="width: auto; padding: 6px 12px;">+ 追加</a>
+        </div>
+
+        <div class="car-gallery mb-3">
+            <a href="10_car_detail.html" style="display: block; text-decoration: none; color: inherit;">
+                <div class="car-main-img placeholder-img" style="padding: 0; border: none; background: none;">
+                    <img src="../../img/mycar/DB11-main.jpg" alt="メイン画像" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                </div>
+                <div class="car-info-list" style="margin-top: 8px;">
+                    <div style="font-weight: bold; font-size: 1.1rem; margin-bottom: 4px;">Aston Martin DB11</div>
+                    <div class="text-sm text-muted">2018年モデル / V12クーペ</div>
+                </div>
+            </a>
+            <div class="text-right mt-1">
+                <a href="11_car_edit.html" class="text-sm text-primary">編集する →</a>
+            </div>
+        </div>
+
+        <div class="car-gallery">
+            <a href="10_car_detail.html" style="display: block; text-decoration: none; color: inherit;">
+                <div class="car-main-img placeholder-img" style="padding: 0; border: none; background: none;">
+                    <img src="../../img/mycar/Vantage-main.jpg" alt="メイン画像" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
+                </div>
+                <div class="car-info-list" style="margin-top: 8px;">
+                    <div style="font-weight: bold; font-size: 1.1rem; margin-bottom: 4px;">Aston Martin Vantage</div>
+                    <div class="text-sm text-muted">2020年モデル / V8クーペ</div>
+                </div>
+            </a>
+            <div class="text-right mt-1">
+                <a href="11_car_edit.html" class="text-sm text-primary">編集する →</a>
+            </div>
+        </div>
+
+        
+    </div>
+
+    <!-- SP固定フッター -->
+    <nav class="footer-nav">
+        <a href="../home/06_home.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-house" style="color: var(--primary-color);"></i></div>
+            <span>HOME</span>
+        </a>
+
+        <a href="../album/21_album_list.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-camera" style="color: var(--primary-color);"></i></div>
+            <span>アルバム</span>
+        </a>
+
+        <a href="../board/26_category_list.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-comments" style="color: var(--primary-color);"></i></div>
+            <span>掲示板</span>
+        </a>
+
+        <a href="../search/18_search_top.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-magnifying-glass" style="color: var(--primary-color);"></i></div>
+            <span>検索</span>
+        </a>
+        <a href="../member/07_mypage.html" class="footer-nav__item active">
+            <div class="footer-nav__icon"><i class="fa-solid fa-user" style="color: var(--primary-color);"></i></div>
+            <span>マイページ</span>
+        </a>
+    </nav>
+</body>
+</html>

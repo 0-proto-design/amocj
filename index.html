@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMOC会員サイト - 画面一覧</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&display=swap');
+        body { font-family: "Noto Serif JP", "Helvetica Neue", Arial, "Segoe UI", Roboto, sans-serif; padding: 20px; background: #f0f0f0; }
+        h1 { color: #17665e; border-bottom: 2px solid #17665e; padding-bottom: 10px; }
+        h2 { color: #333; margin-top: 30px; font-size: 1.2rem; }
+        ul { list-style: none; padding: 0; }
+        li { margin-bottom: 10px; }
+        a { text-decoration: none; color: #17665e; display: flex; align-items: center; background: #fff; padding: 12px; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        a:hover { background: #e0f0ef; }
+        .num { display: inline-block; width: 35px; font-weight: bold; color: #666; }
+        .tag { display: inline-block; font-size: 0.8em; padding: 2px 6px; border-radius: 4px; margin-left: auto; }
+        .tag.sp { background: #e0f0ef; color: #17665e; }
+        .tag.pc { background: #eee; color: #333; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1>AMOC/J Members　会員サイト画面一覧</h1>
+        <p style="font-size: 1rem; line-height: 1.6; margin-bottom: 16px; color: #333;">以下リンクから各画面を確認できます。<br>各画面にて「表示する項目」「情報の見やすさ」「操作感」など、気になる点がないかご確認お願い致します。</p>
+        <div style="background: #fff; padding: 16px; border-left: 4px solid #17665e; margin-bottom: 30px; font-size: 0.9rem; color: #333; line-height: 1.6; border-radius: 0 4px 4px 0; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <strong>【前提事項】</strong><br>
+            ・試作画面のため動かない機能もあります。<br>
+            （検索、画像アップロードなど）<br>
+            ・各項目で表示している情報は仮です。<br>
+            （アルバム情報やマイカー情報など全て）<br>
+            ・基本スマホ幅で作成していますが、PC幅も対応します<br>
+            （画面サイズに合わせてレイアウト調整）
+        </div>
+
+        <div class="grid">
+            <div>
+<h2>1. HOME・通知画面 (スマホ)</h2>
+                <ul>
+                    <li>
+                        <a href="html/home/06_home.html"><span class="num">01</span>HOME画面 <span class="tag sp">スマホ</span></a>
+                        <div style="font-size: 0.85rem; color: #333; margin-left: 12px; margin-top: 6px; line-height: 1.6;">
+                            ・ログイン時のスタート画面です。<br>
+                            ・各最新情報が表示されます。<br>
+                            （お知らせ、アルバム、掲示板のトピック）
+                        </div>
+                    </li>
+                    <li>
+                        <a href="html/home/16_notification.html"><span class="num">02</span>通知一覧画面 <span class="tag sp">スマホ</span></a>
+                        <div style="font-size: 0.85rem; color: #333; margin-left: 12px; margin-top: 6px; line-height: 1.6;">
+                            ・以下の通知が表示されます。<br>
+                            　- 新規作成：アルバム<br>
+                            　- 新規投稿：アルバムへの画像アップ、掲示板へのコメント投稿<br>
+                            ・画面上のヘッダーベルアイコンからアクセス可能
+                        </div>
+                    </li>
+                    <li>
+                        <a href="html/home/17_event_notification.html" style="border: 2px solid var(--primary-color);"><span class="num">03</span>お知らせ画面 <span class="tag sp">スマホ</span></a>
+                        <div style="font-size: 0.85rem; color: #333; margin-left: 12px; margin-top: 6px; line-height: 1.6;">
+                            ・管理者からのお知らせ一覧が表示されます。<br>
+                            　- イベント告知お知らせなど<br>
+                            ・HOME「お知らせ」の「お知らせ一覧へ」からアクセス可能
+                        </div>
+                    </li>
+                    <li>
+                        <a href="html/home/18_notification_detail.html" style="border: 2px solid var(--primary-color);"><span class="num">04</span>お知らせ詳細画面 <span class="tag sp">スマホ</span></a>
+                        <div style="font-size: 0.85rem; color: #333; margin-left: 12px; margin-top: 6px; line-height: 1.6;">
+                            ・管理者からのお知らせ詳細
+                        </div>
+                    </li>
+                </ul>
+
+                <h2>2. 会員情報画面 (スマホ)</h2>
+                <ul>
+                    <li>
+                        <a href="html/member/07_mypage.html"><span class="num">05</span>マイページ <span class="tag sp">スマホ</span></a>
+                        <div style="font-size: 0.85rem; color: #333; margin-left: 12px; margin-top: 6px; line-height: 1.6;">
+                            ・プロフィール情報、マイカー情報登録可能。<br>
+                            ・マイカー情報は複数登録可能。<br>
+                            ・各情報の編集可能。
+                        </div>
+                    </li>
+                    <li><a href="html/member/08_profile_edit.html"><span class="num">06</span>プロフィール編集画面 <span class="tag sp">スマホ</span></a></li>
+                    <li><a href="html/member/09_car_register.html"><span class="num">07</span>マイカー登録画面 <span class="tag sp">スマホ</span></a></li>
+                    <li><a href="html/member/10_car_detail.html"><span class="num">08</span>マイカー詳細画面 <span class="tag sp">スマホ</span></a></li>
+                    <li><a href="html/member/11_car_edit.html"><span class="num">09</span>マイカー編集画面 <span class="tag sp">スマホ</span></a></li>
+                    <li><a href="html/member/12_settings.html"><span class="num">10</span>設定画面 <span class="tag sp">スマホ</span></a></li>
+                    <li><a href="html/member/13_email_change.html"><span class="num">11</span>メールアドレス変更 <span class="tag sp">スマホ</span></a></li>
+                    <li><a href="html/member/14_password_change.html"><span class="num">12</span>パスワード変更 <span class="tag sp">スマホ</span></a></li>
+                    <li>
+                        <a href="html/member/15_notification_settings.html"><span class="num">13</span>通知設定 <span class="tag sp">スマホ</span></a>
+                        <div style="font-size: 0.85rem; color: #333; margin-left: 12px; margin-top: 6px; line-height: 1.6;">
+                            ・共通の通知設定（以下の内容）<br>
+                            　- 新規作成：アルバム<br>
+                            　- 新規投稿：アルバムへの画像アップ、掲示板へのコメント投稿<br>
+                            ・掲示板トピックは個別で通知設定可能。<br>
+                            ・管理者からのお知らせは通知オフ不可。
+                        </div>
+                    </li>
+                    <li>
+                        <a href="html/member/17_favorite_list.html"><span class="num">14</span>お気に入り一覧画面 <span class="tag sp">スマホ</span></a>
+                        <div style="font-size: 0.85rem; color: #333; margin-left: 12px; margin-top: 6px; line-height: 1.6;">
+                            ・アルバムでお気に入りした画像を一覧で表示。<br>
+                            ・マイページの「お気に入り画像」からアクセス可能。
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h2>3. 検索画面 (スマホ)</h2>
+                <ul>
+                    <li>
+                        <a href="html/search/18_search_top.html"><span class="num">15</span>検索トップ画面 <span class="tag sp">スマホ</span></a>
+                        <div style="font-size: 0.85rem; color: #333; margin-left: 12px; margin-top: 6px; line-height: 1.6;">
+                            ・会員一覧<br>
+                            　- 表示順：入会年月順<br>
+                            　- 表示情報：アイコン、役職、氏名、ニックネーム<br>
+                            ・マイカー：会員が登録しているマイカーを年式が古い順に表示
+                        </div>
+                    </li>
+                    <li>
+                        <a href="html/search/19_user_detail.html"><span class="num">16</span>会員詳細画面 <span class="tag sp">スマホ</span></a>
+                        <div style="font-size: 0.85rem; color: #333; margin-left: 12px; margin-top: 6px; line-height: 1.6;">
+                            ・ハートアイコンを押すとお気に入り会員に登録可能<br>
+                            ・マイページのお気に入り会員から確認可能
+                        </div>
+                    </li>
+                    <li><a href="html/search/20_car_detail_other.html"><span class="num">17</span>マイカー詳細画面 (他ユーザー) <span class="tag sp">スマホ</span></a></li>
+                </ul>
+
+                <h2>4. イベントアルバム画面 (スマホ)</h2>
+                <ul>
+                    <li><a href="html/album/21_album_list.html"><span class="num">18</span>アルバム一覧画面 <span class="tag sp">スマホ</span></a></li>
+                    <li>
+                        <a href="html/album/22_album_detail.html"><span class="num">19</span>アルバム詳細画面 <span class="tag sp">スマホ</span></a>
+                        <div style="font-size: 0.85rem; color: #333; margin-left: 12px; margin-top: 6px; line-height: 1.6;">
+                            ・画面右下のプラスボタンから画像アップロード画面へアクセス可能<br>
+                            ・画像を押すと拡大表示、前後画像への切り替えが可能<br>
+                            ・画像のハートアイコンを押すとお気に入り登録可能<br>
+                            　- マイページで確認可<br>
+                            ・自分の投稿タブ：おすすめ設定（星1〜3）が可能。<br>
+                            　- 星数が多いほどおすすめ順で上位表示、拡大閲覧時に星数が表示される<br>
+                            ・自分の投稿した画像のみ削除可能
+                        </div>
+                    </li>
+                    <li><a href="html/album/23_image_upload.html"><span class="num">20</span>画像アップロード画面 <span class="tag sp">スマホ</span></a></li>
+                    <li><a href="html/album/24_image_modal.html"><span class="num">21</span>画像拡大画面 <span class="tag sp">スマホ</span></a></li>
+                    <!-- <li><a href="html/album/25_image_edit.html"><span class="num">22</span>アップロード画像編集画面 <span class="tag sp">スマホ</span></a></li> -->
+                </ul>
+
+                <h2>5. 交流掲示板画面 (スマホ)</h2>
+                <ul>
+                    <li style="display: none;">
+                        <a href="html/board/31_latest_threads.html" style="border: 2px solid var(--primary-color);"><span class="num">23</span>トピック一覧画面 <span class="tag sp">スマホ</span></a>
+                        <div style="font-size: 0.85rem; color: #333; margin-left: 12px; margin-top: 6px; line-height: 1.6;">
+                            ・HOME：最新のトピック「トピック一覧へ」からアクセス可能<br>
+                            ・カテゴリが混在したトピックの一覧画面
+                        </div>
+                    </li>
+                    <li>
+                        <a href="html/board/26_category_list.html" style="border: 2px solid var(--primary-color);"><span class="num">23</span>カテゴリー一覧画面 <span class="tag sp">スマホ</span></a>
+                        <div style="font-size: 0.85rem; color: #333; margin-left: 12px; margin-top: 6px; line-height: 1.6;">
+                            ・タブ切り替え可能：「カテゴリ別」「全て」<br>
+                            ・全てはカテゴリの混在した一覧
+                        </div>
+                    </li>
+                    <li><a href="html/board/27_thread_list.html"><span class="num">24</span>カテゴリ内トピック一覧画面 <span class="tag sp">スマホ</span></a></li>
+                    <li>
+                        <a href="html/board/28_thread_create.html"><span class="num">25</span>新規トピック作成画面 <span class="tag sp">スマホ</span></a>
+                        <div style="font-size: 0.85rem; color: #333; margin-left: 12px; margin-top: 6px; line-height: 1.6;">
+                            ・自由度の高い入力画面に変更予定のため仮画面です。
+                        </div>
+                    </li>
+                    <li>
+                        <a href="html/board/29_thread_edit.html"><span class="num">26</span>トピック編集画面 <span class="tag sp">スマホ</span></a>
+                        <div style="font-size: 0.85rem; color: #333; margin-left: 12px; margin-top: 6px; line-height: 1.6;">
+                            ・自由度の高い入力画面に変更予定のため仮画面です。
+                        </div>
+                    </li>
+                    <li>
+                        <a href="html/board/30_thread_detail.html"><span class="num">27</span>トピック詳細画面 <span class="tag sp">スマホ</span></a>
+                        <div style="font-size: 0.85rem; color: #333; margin-left: 12px; margin-top: 6px; line-height: 1.6;">
+                            ・トピック単位で通知設定可能<br>
+                            ・以下のケースで自動で通知オンになる<br>
+                            　- 自分の作成したトピックにコメントがあった場合<br>
+                            　- 自分に対して返信があった場合 <br>
+                            　- 自分がトピックにコメントした場合<br>
+                            ※当人に関連・関心があるとみなし、自動で通知オンにする
+                        </div>
+                    </li>
+                </ul>
+
+                <h2>6. 管理者画面 (PC / WordPressベース)</h2>
+                <ul>
+                    <!-- <li><a href="html/admin/31_album_create.html"><span class="num">28</span>アルバム新規作成画面 <span class="tag pc">PC</span></a></li>
+                    <li><a href="html/admin/32_album_edit.html"><span class="num">29</span>アルバム編集画面 <span class="tag pc">PC</span></a></li>
+                    <li><a href="html/admin/33_member_list.html"><span class="num">30</span>会員アカウント一覧画面 <span class="tag pc">PC</span></a></li>
+                    <li><a href="html/admin/34_account_create.html"><span class="num">31</span>新規アカウント作成 <span class="tag pc">PC</span></a></li>
+                    <li><a href="html/admin/35_member_detail.html"><span class="num">32</span>会員情報詳細画面 <span class="tag pc">PC</span></a></li>
+                    <li><a href="html/admin/36_member_edit.html"><span class="num">33</span>会員情報編集画面 <span class="tag pc">PC</span></a></li>
+                    <li><a href="html/admin/37_application_list.html"><span class="num">34</span>入会申請一覧画面 <span class="tag pc">PC</span></a></li>
+                    <li><a href="html/admin/38_application_detail.html"><span class="num">35</span>申請内容詳細画面 <span class="tag pc">PC</span></a></li>
+                    <li><a href="html/admin/39_mail_settings.html"><span class="num">36</span>承認・却下メッセージ設定画面 <span class="tag pc">PC</span></a></li> -->
+                    <!-- <li><a href="html/admin/42_application_approval.html" style="border: 2px solid var(--primary-color);"><span class="num">37</span>申請承認画面 <span class="tag pc">PC</span></a></li> -->
+                    <li>
+                        <a href="html/admin/40_invite_mail.html" style="border: 2px solid var(--primary-color);"><span class="num">38</span>招待メール送信画面 <span class="tag pc">PC</span></a>
+                        <div style="font-size: 0.85rem; color: #333; margin-left: 12px; margin-top: 6px; line-height: 1.6;">
+                            ・招待したい方のメアドを入力し招待メール送信可能<br>
+                            ・招待メールのURL先からパスワードとプロフィール情報を入力し会員登録完了となる<br>
+                            　- 会員サイトを閲覧するには、マイカー情報を一件登録する必要がある<br>
+                            　- 登録してない場合アラートを表示させる想定
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

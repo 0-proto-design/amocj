@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新規アカウント作成 - AMOC管理者</title>
+    <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="admin-body">
+
+    <!-- サイドバー -->
+    <div class="admin-sidebar">
+        <div class="admin-logo">AMOC 管理者</div>
+        <div class="admin-nav">
+            
+            
+            <div class="admin-nav-group">会員管理</div>
+            <a href="33_member_list.html">会員一覧</a>
+            <a href="37_application_list.html">入会申請一覧 <span class="admin-badge">3</span></a>
+            <a href="34_account_create.html" class="active">新規アカウント作成</a>
+            <a href="40_invite_mail.html">招待メール送信</a>
+            
+            <div class="admin-nav-group">アルバム管理</div>
+            <a href="31_album_create.html">アルバム新規作成</a>
+            <a href="#">アルバム一覧 (共通)</a>
+            
+            <div class="admin-nav-group">設定</div>
+            <a href="39_mail_settings.html">承認・却下メール設定</a>
+            <a href="41_invite_mail_template.html">招待メール雛形設定</a>
+        </div>
+    </div>
+
+    <!-- メインコンテンツ -->
+    <div class="admin-main">
+        <div class="admin-header">
+            <div>こんにちは、管理者 さん</div>
+        </div>
+
+        <h1 class="admin-title">新規ユーザーを追加</h1>
+
+        <div class="admin-panel" style="max-width: 600px;">
+            <p style="margin-bottom: 20px;">この画面は管理者がアカウントを代理作成する場合に使用します。</p>
+
+            <div class="admin-form-group">
+                <label class="admin-form-label">氏名 <span style="color: #d63638;">*</span></label>
+                <input type="text" class="admin-form-input">
+            </div>
+
+            <div class="admin-form-group">
+                <label class="admin-form-label">メールアドレス <span style="color: #d63638;">*</span></label>
+                <input type="email" class="admin-form-input">
+            </div>
+
+            <div class="admin-form-group">
+                <label class="admin-form-label">パスワード <span style="color: #d63638;">*</span></label>
+                <input type="password" class="admin-form-input" style="max-width: 300px;">
+                <div style="margin-top: 8px;">
+                    <button type="button" class="admin-btn admin-btn-secondary">パスワードを自動生成する</button>
+                </div>
+            </div>
+
+            <div class="admin-form-group" style="margin-top: 10px;">
+                <label style="display: flex; align-items: center; gap: 8px; font-weight: normal;">
+                    <input type="checkbox" checked>
+                    ユーザーにアカウント作成のお知らせメールを送信する
+                </label>
+            </div>
+
+            <div class="admin-form-group">
+                <label class="admin-form-label">権限</label>
+                <select class="admin-form-input" style="max-width: 200px;">
+                    <option value="subscriber" selected>一般会員</option>
+                    <option value="administrator">管理者</option>
+                </select>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <button type="button" class="admin-btn admin-btn-primary" onclick="alert('ユーザーを作成しました'); location.href='33_member_list.html'">新規ユーザーを追加</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

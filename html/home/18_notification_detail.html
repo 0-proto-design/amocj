@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お知らせ詳細 - AMOC会員サイト</title>
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/common.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-color">
+    <header class="header">
+        <div class="header-left" style="display: flex; align-items: center; gap: 16px;">
+            <input type="checkbox" id="drawer-check">
+            <label for="drawer-check" class="hamburger">
+                <span></span>
+                <span></span>
+            </label>
+            <nav class="drawer-menu">
+                <ul>
+                    <li><a href="../home/06_home.html"><i class="fa-solid fa-house" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>HOME</a></li>
+                    <li><a href="../album/21_album_list.html"><i class="fa-solid fa-camera" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>アルバム</a></li>
+                    <li><a href="../board/26_category_list.html"><i class="fa-solid fa-comments" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>掲示板</a></li>
+                    <li><a href="../search/18_search_top.html"><i class="fa-solid fa-magnifying-glass" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>検索</a></li>
+                    <li><a href="../member/07_mypage.html"><i class="fa-solid fa-user" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>マイページ</a></li>
+                </ul>
+            </nav>
+            <h1 class="header__title" style="font-size: 1.1rem; margin: 0;">AMOC/J Members</h1>
+        </div>
+    </header>
+
+    <div style="background-color: var(--white);">
+        <h2 class="page-title" style="margin: 0 16px; padding: 16px 0 8px; font-size: 1.2rem; font-weight: bold; color: var(--primary-color); border-bottom: 2px solid var(--primary-color);">お知らせ詳細</h2>
+        <div class="breadcrumb" style="padding: 8px 16px; font-size: 0.85rem; color: var(--text-sub); display: flex; align-items: center; gap: 8px;">
+            <a href="../home/06_home.html" style="color: var(--primary-color); text-decoration: none;"><i class="fa-solid fa-house"></i> HOME</a>
+            <span>&gt;</span>
+            <a href="17_event_notification.html" style="color: var(--primary-color); text-decoration: none;">お知らせ</a>
+            <span>&gt;</span>
+            <a href="#" style="color: var(--primary-color); text-decoration: none; font-weight: bold; pointer-events: none;">詳細</a>
+        </div>
+    </div>
+
+    <div class="container" style="padding: 0; padding-bottom: 80px; min-height: 80vh;">
+        <div style="padding: 20px 16px; background-color: var(--white);">
+            <h1 style="font-size: 1.2rem; font-weight: bold; color: var(--text-main); line-height: 1.4; margin-bottom: 8px;">AMOC/J Xmasパーティー 2025 開催のお知らせ</h1>
+            <div style="font-size: 0.8rem; color: var(--text-sub); margin-bottom: 12px;">2025.12.20</div>
+            
+            <img src="../../img/album/xmas/thumbnail.jpg" alt="Xmas Party" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; margin-bottom: 8px; display: block;">
+
+            <div style="line-height: 1.6; color: var(--text-main); font-size: 0.95rem;">
+                <p style="margin-bottom: 16px;">Aston Martin Owners Club Japan (AMOC/J) 会員の皆様</p>
+                <p style="margin-bottom: 16px;">
+                    本年も残すところあと僅かとなりました。恒例のクリスマスパーティーを、今回は2026年3月末に惜しまれつつも営業を終了される「東京 芝 とうふ屋うかい」にて開催いたします。
+                </p>
+                <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 24px 0;">
+                    <h2 style="font-size: 1.1rem; font-weight: bold; margin-bottom: 12px; border-left: 4px solid var(--primary-color); padding-left: 12px;">開催概要</h2>
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                            <th style="text-align: left; padding: 8px 0; width: 80px; vertical-align: top;">日時</th>
+                            <td style="padding: 8px 0;">2026年1月7日(水) 18:30〜21:00</td>
+                        </tr>
+                        <tr>
+                            <th style="text-align: left; padding: 8px 0; vertical-align: top;">会場</th>
+                            <td style="padding: 8px 0;">東京 芝 とうふ屋うかい</td>
+                        </tr>
+                        <tr>
+                            <th style="text-align: left; padding: 8px 0; vertical-align: top;">内容</th>
+                            <td style="padding: 8px 0;">特製会席料理・親睦会・記念品授与</td>
+                        </tr>
+                    </table>
+                </div>
+                <p style="margin-bottom: 16px;">
+                    江戸の情緒豊かな広大な庭園と、匠の技が光る伝統的な和の空間で、アストンマーティンと共に過ごす特別なひとときを楽しみましょう。
+                </p>
+            </div>
+
+            <div style="margin-top: 40px; text-align: center;">
+                <a href="17_event_notification.html" class="btn btn--outline" style="width: auto; padding: 10px 40px; border: 1px solid var(--primary-color); background-color: white; color: var(--primary-color); border-radius: 4px; font-weight: bold;">一覧へ戻る</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SP固定フッター -->
+    <nav class="footer-nav">
+        <a href="../home/06_home.html" class="footer-nav__item active">
+            <div class="footer-nav__icon"><i class="fa-solid fa-house" style="color: var(--primary-color);"></i></div>
+            <span>HOME</span>
+        </a>
+        <a href="../album/21_album_list.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-camera" style="color: var(--primary-color);"></i></div>
+            <span>アルバム</span>
+        </a>
+        <a href="../board/26_category_list.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-comments" style="color: var(--primary-color);"></i></div>
+            <span>掲示板</span>
+        </a>
+        <a href="../search/18_search_top.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-magnifying-glass" style="color: var(--primary-color);"></i></div>
+            <span>検索</span>
+        </a>
+        <a href="../member/07_mypage.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-user" style="color: var(--primary-color);"></i></div>
+            <span>マイページ</span>
+        </a>
+    </nav>
+</body>
+</html>

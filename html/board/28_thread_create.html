@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新規トピック作成 - AMOC会員サイト</title>
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/common.css">
+    <link rel="stylesheet" href="../../css/board.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-color" style="background-color: var(--white);">
+        <header class="header">
+        <input type="checkbox" id="drawer-check">
+        <label for="drawer-check" class="hamburger">
+            <span></span>
+            <span></span>
+        </label>
+        <nav class="drawer-menu">
+            <ul>
+                <li><a href="../home/06_home.html"><i class="fa-solid fa-house" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>HOME</a></li>
+                <li><a href="../album/21_album_list.html"><i class="fa-solid fa-camera" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>アルバム</a></li>
+                <li><a href="../board/26_category_list.html"><i class="fa-solid fa-comments" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>掲示板</a></li>
+                <li><a href="../search/18_search_top.html"><i class="fa-solid fa-magnifying-glass" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>検索</a></li>
+                <li><a href="../member/07_mypage.html"><i class="fa-solid fa-user" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>マイページ</a></li>
+                <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdr3CRaav_6of1nap0Kqz7N19qOx1hWRCr9FX1vVh30RVUd9A/viewform" target="_blank"><i class="fa-solid fa-envelope" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>お問い合わせ</a></li>
+                <li><a href="../member/12_settings.html"><i class="fa-solid fa-gear" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>設定</a></li>
+                <li><a href="../auth/01_login.html"><i class="fa-solid fa-right-from-bracket" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>ログアウト</a></li>
+                <li><a href="https://amocj.org/" target="_blank"><i class="fa-solid fa-globe" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>AMOC/J Webサイト</a></li>
+            </ul>
+        </nav>
+        <h1 class="header__title" style="font-size: 1.1rem;">AMOC/J Members</h1>
+        <div style="display: flex; gap: 16px; align-items: center;">
+            <a href="../home/16_notification.html" style="color: white; position: relative; text-decoration: none; font-size: 1.2rem;">
+                <i class="fa-solid fa-bell"></i>
+            </a>
+            
+        </div>
+    </header>
+
+    <div style="background-color: var(--white);">
+        <h2 class="page-title" style="margin: 0 16px; padding: 16px 0 8px; font-size: 1.2rem; font-weight: bold; color: var(--primary-color); border-bottom: 2px solid var(--primary-color);">トピック作成</h2>
+        <div class="breadcrumb" style="padding: 8px 16px; font-size: 0.85rem; color: var(--text-sub); display: flex; align-items: center; gap: 8px;">
+            <a href="../home/06_home.html" style="color: var(--primary-color); text-decoration: none;"><i class="fa-solid fa-house"></i> HOME</a>
+            <span>&gt;</span>
+            <a href="../board/26_category_list.html" style="color: var(--primary-color); text-decoration: none;">交流掲示板</a>
+            <span>&gt;</span>
+            <a href="#" style="color: var(--primary-color); text-decoration: none; font-weight: bold; pointer-events: none;">トピック作成</a>
+        </div>
+    </div>
+<div class="container" style="background-color: transparent;">
+        
+        <form>
+            <div class="form-group">
+                <label class="form-label">カテゴリ</label>
+                <div style="padding: 12px; background-color: #eee; border-radius: 4px;">パーツ販売・交換</div>
+            </div>
+
+
+            <div class="form-group">
+                <label class="form-label">トピックタイトル <span class="tag tag--required">必須</span></label>
+                <input type="text" class="form-input" placeholder="タイトルを入力">
+            </div>
+
+            <!-- サムネイル・画像 -->
+            <div class="form-group mb-3">
+                <label class="form-label">画像</label>
+                <div style="display: flex; gap: 8px;">
+                    <div class="placeholder-img" style="width: 80px; height: 80px; border-radius: 4px; font-size: 2rem;">+</div>
+                    <div class="placeholder-img" style="width: 80px; height: 80px; border-radius: 4px; font-size: 2rem; opacity: 0.5;">+</div>
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                <label class="form-label">本文 <span class="tag tag--required">必須</span></label>
+                <textarea class="form-textarea" style="min-height: 200px;" placeholder="商品の状態、希望価格、受け渡し方法などを記載してください。"></textarea>
+            </div>
+            
+            <div id="create-action-bar" style="position:fixed; bottom:60px; left:50%; transform:translateX(-50%); width:100%; max-width:480px; background:#fff; border-top:1px solid var(--border-color); padding:12px 16px; box-shadow:0 -2px 12px rgba(0,0,0,0.12); z-index:200; gap:10px; align-items:center; box-sizing:border-box; display:flex;">
+                <button type="button" class="btn btn--outline" onclick="location.href='27_thread_list.html'" style="flex: 1; border: 1px solid var(--primary-color); color: var(--primary-color); background: var(--white); padding: 11px 0; border-radius: 4px; font-weight: bold; font-size: 0.95rem;">キャンセル</button>
+                <button type="button" class="btn btn--primary" onclick="alert('トピックを作成しました（デモ）'); location.href='30_thread_detail.html'" style="flex: 2; padding: 11px 0; border-radius: 4px; font-weight: bold; font-size: 0.95rem;">作成する</button>
+            </div>
+        </form>
+
+        
+    </div>
+    <!-- SP固定フッター -->
+    <nav class="footer-nav">
+        <a href="../home/06_home.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-house" style="color: var(--primary-color);"></i></div>
+            <span>HOME</span>
+        </a>
+
+        <a href="../album/21_album_list.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-camera" style="color: var(--primary-color);"></i></div>
+            <span>アルバム</span>
+        </a>
+
+        <a href="../board/26_category_list.html" class="footer-nav__item active">
+            <div class="footer-nav__icon"><i class="fa-solid fa-comments" style="color: var(--primary-color);"></i></div>
+            <span>掲示板</span>
+        </a>
+
+        <a href="../search/18_search_top.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-magnifying-glass" style="color: var(--primary-color);"></i></div>
+            <span>検索</span>
+        </a>
+        <a href="../member/07_mypage.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-user" style="color: var(--primary-color);"></i></div>
+            <span>マイページ</span>
+        </a>
+    </nav>
+</body>
+</html>

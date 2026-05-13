@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アルバム詳細 - AMOC会員サイト</title>
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/common.css">
+    <link rel="stylesheet" href="../../css/album.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+
+
+        .bst-heading {
+            font-size: 1rem;
+            font-weight: bold;
+            margin: 16px 0 8px;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .mine-image-group {
+            margin-bottom: 24px;
+        }
+
+        /* おすすめモード用 CSS */
+        .image-grid.best-mode {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 16px;
+        }
+        .best-selector {
+            display: none;
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            right: 0;
+            margin: 0 8px;
+            background: rgba(0, 0, 0, 0.6);
+            border-radius: 8px;
+            padding: 10px 0;
+            justify-content: space-evenly;
+            align-items: center;
+            z-index: 20;
+        }
+        .bst-icon {
+            color: #ccc;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .bst-icon.active {
+            color: #FFD700;
+            transform: scale(1.15);
+        }
+    </style>
+</head>
+<body class="bg-color">
+        <header class="header">
+        <input type="checkbox" id="drawer-check">
+        <label for="drawer-check" class="hamburger">
+            <span></span>
+            <span></span>
+        </label>
+        <nav class="drawer-menu">
+            <ul>
+                <li><a href="../home/06_home.html"><i class="fa-solid fa-house" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>HOME</a></li>
+                <li><a href="../album/21_album_list.html"><i class="fa-solid fa-camera" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>アルバム</a></li>
+                <li><a href="../board/26_category_list.html"><i class="fa-solid fa-comments" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>掲示板</a></li>
+                <li><a href="../search/18_search_top.html"><i class="fa-solid fa-magnifying-glass" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>検索</a></li>
+                <li><a href="../member/07_mypage.html"><i class="fa-solid fa-user" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>マイページ</a></li>
+                <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdr3CRaav_6of1nap0Kqz7N19qOx1hWRCr9FX1vVh30RVUd9A/viewform" target="_blank"><i class="fa-solid fa-envelope" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>お問い合わせ</a></li>
+                <li><a href="../member/12_settings.html"><i class="fa-solid fa-gear" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>設定</a></li>
+                <li><a href="../auth/01_login.html"><i class="fa-solid fa-right-from-bracket" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>ログアウト</a></li>
+                <li><a href="https://amocj.org/" target="_blank"><i class="fa-solid fa-globe" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>AMOC/J Webサイト</a></li>
+            </ul>
+        </nav>
+        <h1 class="header__title" style="font-size: 1.1rem;">AMOC/J Members</h1>
+        <div style="display: flex; gap: 16px; align-items: center;">
+            <a href="../home/16_notification.html" style="color: white; position: relative; text-decoration: none; font-size: 1.2rem;">
+                <i class="fa-solid fa-bell"></i>
+            </a>
+            
+        </div>
+    </header>
+
+    <div style="background-color: var(--white);">
+        <div class="breadcrumb" style="padding: 16px; font-size: 0.85rem; color: var(--text-sub); display: flex; align-items: center; gap: 8px;">
+            <a href="../home/06_home.html" style="color: var(--primary-color); text-decoration: none;"><i class="fa-solid fa-house"></i> HOME</a>
+            <span>&gt;</span>
+            <a href="../album/21_album_list.html" style="color: var(--primary-color); text-decoration: none;">イベントアルバム</a>
+            <span>&gt;</span>
+            <a href="#" style="color: var(--primary-color); text-decoration: none; font-weight: bold; pointer-events: none;">アルバム詳細</a>
+        </div>
+    </div>
+<div class="container" style="padding: 0; padding-bottom: 150px;">
+        
+        <div class="album-header">
+            <h2 style="font-size: 1.2rem; margin-bottom: 8px;">AMOC/J Xmasパーティー 2025イベントレポート</h2>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; flex-wrap: wrap;">
+                <div class="text-sm text-muted" style="line-height: 1.4;">開催日: 2026.01.07 | 場所: 東京 芝 とうふ屋うかい</div>
+                
+
+            </div>
+            
+            <img src="../../img/album/xmas/thumbnail.jpg" alt="アルバムサムネイル" class="mb-2" style="width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; display: block;">
+
+            <p style="font-size: 0.95rem; line-height: 1.6;">
+                Aston Martin Owners Club Japan 2025 Christmas Partyを開催致しました。<br>
+                今回の会場は、2026年3月末に営業を終了する、「東京 芝 とうふ屋うかい」です。
+            </p>
+            <div style="margin-top: 16px; text-align: center;">
+                <a href="https://amocj.org/amocj-xmas-2025-report/" target="_blank" class="btn btn--outline" style="display: inline-flex; align-items: center; justify-content: center; width: auto; padding: 8px 24px; font-weight: bold; border: 1px solid var(--primary-color); color: var(--primary-color); border-radius: 4px; text-decoration: none;">
+                    レポートを見る <i class="fa-solid fa-arrow-up-right-from-square" style="margin-left: 8px;"></i>
+                </a>
+            </div>
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content: flex-start; padding: 16px 16px;">
+            <span style="font-size: 0.85rem; font-weight: bold; margin-right: 8px; color: var(--text-main);">表示順</span>
+            <select class="admin-input" style="padding: 6px 32px 6px 12px; font-size: 0.85rem; border-radius: 4px; border: 1px solid var(--border-color); outline: none; margin-bottom: 0; width: auto;">
+                <option value="time">時系列</option>
+                <option value="recommend">おすすめ</option>
+            </select>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" id="tab-all" onclick="switchTab('all')">全て (12)</div>
+            <div class="tab" id="tab-mine" onclick="switchTab('mine')">自分の投稿 (6)</div>
+            <div class="tab" id="tab-fav" onclick="switchTab('fav')"><i class="fa-solid fa-heart" style="font-size: 0.85rem;"></i> お気に入り (3)</div>
+        </div>
+
+        <div id="all-photos-wrapper" class="mt-1">
+            <!-- 通常時ヘッダー -->
+            <div id="all-normal-header" style="display:flex; justify-content:flex-end; align-items:center; padding:10px 16px;">
+                <button class="btn btn--secondary" style="width:auto; padding:6px 14px; font-size:0.85rem; display:flex; align-items:center; gap:6px;" onclick="enterDownloadMode()">
+                    <i class="fa-solid fa-download"></i> 画像を選択して保存
+                </button>
+            </div>
+            <div id="all-select-header" style="display:none; justify-content:space-between; align-items:center; padding:12px 16px; background-color:rgba(0,59,92,0.1); color:#333; font-weight:bold; font-size:0.95rem;">
+                <div style="display:flex; align-items:center;">
+                    <i class="fa-solid fa-download" style="color:var(--primary-color); margin-right:6px;"></i>画像を選択して保存
+                </div>
+                <label style="display:flex; align-items:center; gap:6px; font-size:0.85rem; cursor:pointer; margin:0; font-weight:normal;">
+                    <input type="checkbox" id="select-all-cb" style="width:18px; height:18px; accent-color:var(--primary-color); cursor:pointer;" onchange="toggleSelectAll(this.checked)">
+                    すべて選択
+                </label>
+            </div>
+            <div id="all-image-grids-container">
+                <div class="image-grid" style="margin-top: 16px;">
+                    <div class="image-item dl-item" style="position: relative; display: block;" data-img-id="img3" data-src="../../img/album/xmas/image3.jpg">
+                        <input type="checkbox" class="dl-checkbox" style="display:none; position:absolute; top:8px; left:8px; z-index:10; width:22px; height:22px; cursor:pointer;" onclick="event.stopPropagation()">
+                        <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image3.jpg" alt="画像 3" class="image-item-img" style="object-fit: cover;"></a>
+                        <button class="fav-btn" onclick="toggleFav(this)" title="お気に入り"><i class="fa-heart fa-solid"></i></button>
+                    </div>
+                    <div class="image-item dl-item" style="position: relative; display: block;" data-img-id="img8" data-src="../../img/album/xmas/image8.jpeg">
+                        <input type="checkbox" class="dl-checkbox" style="display:none; position:absolute; top:8px; left:8px; z-index:10; width:22px; height:22px; cursor:pointer;" onclick="event.stopPropagation()">
+                        <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image8.jpeg" alt="画像 8" class="image-item-img" style="object-fit: cover;"></a>
+                        <button class="fav-btn" onclick="toggleFav(this)" title="お気に入り"><i class="fa-heart fa-solid"></i></button>
+                    </div>
+                    <div class="image-item dl-item" style="position: relative; display: block;" data-img-id="img12" data-src="../../img/album/xmas/image12.jpg">
+                        <input type="checkbox" class="dl-checkbox" style="display:none; position:absolute; top:8px; left:8px; z-index:10; width:22px; height:22px; cursor:pointer;" onclick="event.stopPropagation()">
+                        <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image12.jpg" alt="画像 12" class="image-item-img" style="object-fit: cover;"></a>
+                        <button class="fav-btn" onclick="toggleFav(this)" title="お気に入り"><i class="fa-heart fa-solid"></i></button>
+                    </div>
+                    <div class="image-item dl-item" style="position: relative; display: block;" data-img-id="img4" data-src="../../img/album/xmas/image4.jpg">
+                        <input type="checkbox" class="dl-checkbox" style="display:none; position:absolute; top:8px; left:8px; z-index:10; width:22px; height:22px; cursor:pointer;" onclick="event.stopPropagation()">
+                        <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image4.jpg" alt="画像 4" class="image-item-img" style="object-fit: cover;"></a>
+                        <button class="fav-btn" onclick="toggleFav(this)" title="お気に入り"><i class="fa-heart fa-solid"></i></button>
+                    </div>
+                    <div class="image-item dl-item" style="position: relative; display: block;" data-img-id="img7" data-src="../../img/album/xmas/image7.jpeg">
+                        <input type="checkbox" class="dl-checkbox" style="display:none; position:absolute; top:8px; left:8px; z-index:10; width:22px; height:22px; cursor:pointer;" onclick="event.stopPropagation()">
+                        <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image7.jpeg" alt="画像 7" class="image-item-img" style="object-fit: cover;"></a>
+                        <button class="fav-btn" onclick="toggleFav(this)" title="お気に入り"><i class="fa-heart fa-solid"></i></button>
+                    </div>
+                    <div class="image-item dl-item" style="position: relative; display: block;" data-img-id="img11" data-src="../../img/album/xmas/image11.jpg">
+                        <input type="checkbox" class="dl-checkbox" style="display:none; position:absolute; top:8px; left:8px; z-index:10; width:22px; height:22px; cursor:pointer;" onclick="event.stopPropagation()">
+                        <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image11.jpg" alt="画像 11" class="image-item-img" style="object-fit: cover;"></a>
+                        <button class="fav-btn" onclick="toggleFav(this)" title="お気に入り"><i class="fa-heart fa-solid"></i></button>
+                    </div>
+                    <div class="image-item dl-item" style="position: relative; display: block;" data-img-id="img5" data-src="../../img/album/xmas/image5.jpg">
+                        <input type="checkbox" class="dl-checkbox" style="display:none; position:absolute; top:8px; left:8px; z-index:10; width:22px; height:22px; cursor:pointer;" onclick="event.stopPropagation()">
+                        <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image5.jpg" alt="画像 5" class="image-item-img" style="object-fit: cover;"></a>
+                        <button class="fav-btn fav-active" onclick="toggleFav(this)" title="お気に入り"><i class="fa-heart fa-solid"></i></button>
+                    </div>
+                    <div class="image-item dl-item" style="position: relative; display: block;" data-img-id="img10" data-src="../../img/album/xmas/image10.jpg">
+                        <input type="checkbox" class="dl-checkbox" style="display:none; position:absolute; top:8px; left:8px; z-index:10; width:22px; height:22px; cursor:pointer;" onclick="event.stopPropagation()">
+                        <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image10.jpg" alt="画像 10" class="image-item-img" style="object-fit: cover;"></a>
+                        <button class="fav-btn" onclick="toggleFav(this)" title="お気に入り"><i class="fa-heart fa-solid"></i></button>
+                    </div>
+                    <div class="image-item dl-item" style="position: relative; display: block;" data-img-id="img1" data-src="../../img/album/xmas/image1.jpg">
+                        <input type="checkbox" class="dl-checkbox" style="display:none; position:absolute; top:8px; left:8px; z-index:10; width:22px; height:22px; cursor:pointer;" onclick="event.stopPropagation()">
+                        <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image1.jpg" alt="画像 1" class="image-item-img" style="object-fit: cover;"></a>
+                        <button class="fav-btn fav-active" onclick="toggleFav(this)" title="お気に入り"><i class="fa-heart fa-solid"></i></button>
+                    </div>
+                    <div class="image-item dl-item" style="position: relative; display: block;" data-img-id="img2" data-src="../../img/album/xmas/image2.jpg">
+                        <input type="checkbox" class="dl-checkbox" style="display:none; position:absolute; top:8px; left:8px; z-index:10; width:22px; height:22px; cursor:pointer;" onclick="event.stopPropagation()">
+                        <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image2.jpg" alt="画像 2" class="image-item-img" style="object-fit: cover;"></a>
+                        <button class="fav-btn fav-active" onclick="toggleFav(this)" title="お気に入り"><i class="fa-heart fa-solid"></i></button>
+                    </div>
+                    <div class="image-item dl-item" style="position: relative; display: block;" data-img-id="img6" data-src="../../img/album/xmas/image6.jpg">
+                        <input type="checkbox" class="dl-checkbox" style="display:none; position:absolute; top:8px; left:8px; z-index:10; width:22px; height:22px; cursor:pointer;" onclick="event.stopPropagation()">
+                        <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image6.jpg" alt="画像 6" class="image-item-img" style="object-fit: cover;"></a>
+                        <button class="fav-btn" onclick="toggleFav(this)" title="お気に入り"><i class="fa-heart fa-solid"></i></button>
+                    </div>
+                    <div class="image-item dl-item" style="position: relative; display: block;" data-img-id="img9" data-src="../../img/album/xmas/image9.jpg">
+                        <input type="checkbox" class="dl-checkbox" style="display:none; position:absolute; top:8px; left:8px; z-index:10; width:22px; height:22px; cursor:pointer;" onclick="event.stopPropagation()">
+                        <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image9.jpg" alt="画像 9" class="image-item-img" style="object-fit: cover;"></a>
+                        <button class="fav-btn" onclick="toggleFav(this)" title="お気に入り"><i class="fa-heart fa-solid"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="mine-photos-wrapper" class="mt-1" style="display: none;">
+            <!-- 通常時ヘッダー -->
+            <div id="mine-normal-header" style="display: flex; justify-content: flex-end; align-items: center; padding: 10px 16px; gap: 8px;">
+                <button class="btn btn--secondary" style="width: auto; padding: 6px 14px; font-size: 0.85rem; display:flex; align-items:center; gap:6px; color: var(--error); border-color: var(--error);" onclick="enterEditMode()">
+                    <i class="fa-solid fa-trash-can"></i> 画像を選択して削除
+                </button>
+                <button class="btn btn--secondary" style="width: auto; padding: 6px 14px; font-size: 0.85rem; display:flex; align-items:center; gap:6px;" onclick="enterBestMode()">
+                    <i class="fa-solid fa-star"></i> おすすめ設定
+                </button>
+            </div>
+            <div id="mine-select-header" style="display:none; justify-content:space-between; align-items:center; padding:12px 16px; background-color:rgba(0,59,92,0.1); color:#333; font-weight:bold; font-size:0.95rem;">
+                <div style="display:flex; align-items:center;">
+                    <i class="fa-solid fa-download" style="color:var(--primary-color); margin-right:6px;"></i>画像を選択して保存
+                </div>
+                <label style="display:flex; align-items:center; gap:6px; font-size:0.85rem; cursor:pointer; margin:0; font-weight:normal;">
+                    <input type="checkbox" id="select-all-mine-cb" style="width:18px; height:18px; accent-color:var(--primary-color); cursor:pointer;" onchange="toggleSelectAll(this.checked)">
+                    すべて選択
+                </label>
+            </div>
+            <!-- 編集モードヘッダー -->
+            <div id="mine-edit-header" style="display:none; justify-content:space-between; align-items:center; padding:12px 16px; background-color:#FEE2E2; color:#333; font-weight:bold; font-size:0.95rem;">
+                <div style="display:flex; align-items:center;">
+                    <i class="fa-solid fa-trash-can" style="color:var(--error); margin-right:6px;"></i>画像を選択して削除
+                </div>
+                <label style="display:flex; align-items:center; gap:6px; font-size:0.85rem; cursor:pointer; margin:0; font-weight:normal;">
+                    <input type="checkbox" id="select-all-edit-cb" style="width:18px; height:18px; accent-color:var(--primary-color); cursor:pointer;" onchange="toggleSelectAllEdit(this.checked)">
+                    すべて選択
+                </label>
+            </div>
+            <div id="mine-best-header" style="display:none; justify-content:center; align-items:center; padding:12px 16px; background-color:#FFF8CC; color:#333; font-weight:bold; font-size:0.95rem; text-align:center;">
+                <i class="fa-solid fa-star" style="color:#FFD700; margin-right:6px;"></i>おすすめ設定
+                <span style="font-size:0.8rem; font-weight:normal; margin-left:8px;">星が多いほど上位に表示されます</span>
+            </div>
+            <div id="mine-image-grids-container">
+                <div class="image-grid mine-image-grid" style="margin-top: 16px;">
+                    <div class="image-item mine-image-item dl-item" style="position: relative; display: block;" data-img-id="img11" data-src="../../img/album/xmas/image11.jpg">
+                        <input type="checkbox" name="delete_img" class="delete-checkbox" style="display: none; position: absolute; top: 8px; left: 8px; z-index: 10; width: 22px; height: 22px; cursor: pointer;" onclick="event.stopPropagation(); updateEditBarCount();">
+                        <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image11.jpg" alt="画像 11" class="image-item-img" style="object-fit: cover;"></a>
+                        <div class="best-selector" data-rating="3">
+                            <i class="fa-solid fa-star bst-icon active" onclick="setBstRating(this, 1, event)"></i>
+                            <i class="fa-solid fa-star bst-icon active" onclick="setBstRating(this, 2, event)"></i>
+                            <i class="fa-solid fa-star bst-icon active" onclick="setBstRating(this, 3, event)"></i>
+                        </div>
+                    </div>
+                    <div class="image-item mine-image-item dl-item" style="position: relative; display: block;" data-img-id="img12" data-src="../../img/album/xmas/image12.jpg">
+                        <input type="checkbox" name="delete_img" class="delete-checkbox" style="display: none; position: absolute; top: 8px; left: 8px; z-index: 10; width: 22px; height: 22px; cursor: pointer;" onclick="event.stopPropagation(); updateEditBarCount();">
+                        <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image12.jpg" alt="画像 12" class="image-item-img" style="object-fit: cover;"></a>
+                        <div class="best-selector" data-rating="3">
+                            <i class="fa-solid fa-star bst-icon active" onclick="setBstRating(this, 1, event)"></i>
+                            <i class="fa-solid fa-star bst-icon active" onclick="setBstRating(this, 2, event)"></i>
+                            <i class="fa-solid fa-star bst-icon active" onclick="setBstRating(this, 3, event)"></i>
+                        </div>
+                    </div>
+                    <div class="image-item mine-image-item dl-item" style="position: relative; display: block;" data-img-id="img10" data-src="../../img/album/xmas/image10.jpg">
+                        <input type="checkbox" name="delete_img" class="delete-checkbox" style="display: none; position: absolute; top: 8px; left: 8px; z-index: 10; width: 22px; height: 22px; cursor: pointer;" onclick="event.stopPropagation(); updateEditBarCount();">
+                        <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image10.jpg" alt="画像 10" class="image-item-img" style="object-fit: cover;"></a>
+                        <div class="best-selector" data-rating="2">
+                            <i class="fa-solid fa-star bst-icon active" onclick="setBstRating(this, 1, event)"></i>
+                            <i class="fa-solid fa-star bst-icon active" onclick="setBstRating(this, 2, event)"></i>
+                            <i class="fa-solid fa-star bst-icon" onclick="setBstRating(this, 3, event)"></i>
+                        </div>
+                    </div>
+                    <div class="image-item mine-image-item dl-item" style="position: relative; display: block;" data-img-id="img5" data-src="../../img/album/xmas/image5.jpg">
+                        <input type="checkbox" name="delete_img" class="delete-checkbox" style="display: none; position: absolute; top: 8px; left: 8px; z-index: 10; width: 22px; height: 22px; cursor: pointer;" onclick="event.stopPropagation(); updateEditBarCount();">
+                        <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image5.jpg" alt="画像 5" class="image-item-img" style="object-fit: cover;"></a>
+                        <div class="best-selector" data-rating="1">
+                            <i class="fa-solid fa-star bst-icon active" onclick="setBstRating(this, 1, event)"></i>
+                            <i class="fa-solid fa-star bst-icon" onclick="setBstRating(this, 2, event)"></i>
+                            <i class="fa-solid fa-star bst-icon" onclick="setBstRating(this, 3, event)"></i>
+                        </div>
+                    </div>
+                    <div class="image-item mine-image-item dl-item" style="position: relative; display: block;" data-img-id="img1" data-src="../../img/album/xmas/image1.jpg">
+                        <input type="checkbox" name="delete_img" class="delete-checkbox" style="display: none; position: absolute; top: 8px; left: 8px; z-index: 10; width: 22px; height: 22px; cursor: pointer;" onclick="event.stopPropagation(); updateEditBarCount();">
+                        <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image1.jpg" alt="画像 1" class="image-item-img" style="object-fit: cover;"></a>
+                        <div class="best-selector" data-rating="1">
+                            <i class="fa-solid fa-star bst-icon active" onclick="setBstRating(this, 1, event)"></i>
+                            <i class="fa-solid fa-star bst-icon" onclick="setBstRating(this, 2, event)"></i>
+                            <i class="fa-solid fa-star bst-icon" onclick="setBstRating(this, 3, event)"></i>
+                        </div>
+                    </div>
+                    <div class="image-item mine-image-item dl-item" style="position: relative; display: block;" data-img-id="img2" data-src="../../img/album/xmas/image2.jpg">
+                        <input type="checkbox" name="delete_img" class="delete-checkbox" style="display: none; position: absolute; top: 8px; left: 8px; z-index: 10; width: 22px; height: 22px; cursor: pointer;" onclick="event.stopPropagation(); updateEditBarCount();">
+                        <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image2.jpg" alt="画像 2" class="image-item-img" style="object-fit: cover;"></a>
+                        <div class="best-selector" data-rating="1">
+                            <i class="fa-solid fa-star bst-icon active" onclick="setBstRating(this, 1, event)"></i>
+                            <i class="fa-solid fa-star bst-icon" onclick="setBstRating(this, 2, event)"></i>
+                            <i class="fa-solid fa-star bst-icon" onclick="setBstRating(this, 3, event)"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- お気に入りタブコンテンツ -->
+        <div id="fav-photos-wrapper" class="mt-1" style="display: none;">
+            <!-- fav タブ ヘッダー行 -->
+            <div id="fav-normal-header" style="display:flex; justify-content:flex-end; align-items:center; padding:10px 16px;">
+                <button class="btn btn--secondary" style="width:auto; padding:6px 14px; font-size:0.85rem; display:flex; align-items:center; gap:6px;" onclick="enterDownloadMode()">
+                    <i class="fa-solid fa-download"></i> 画像を選択して保存
+                </button>
+            </div>
+            <div id="fav-select-header" style="display:none; justify-content:space-between; align-items:center; padding:12px 16px; background-color:rgba(0,59,92,0.1); color:#333; font-weight:bold; font-size:0.95rem;">
+                <div style="display:flex; align-items:center;">
+                    <i class="fa-solid fa-download" style="color:var(--primary-color); margin-right:6px;"></i>画像を選択して保存
+                </div>
+                <label style="display:flex; align-items:center; gap:6px; font-size:0.85rem; cursor:pointer; margin:0; font-weight:normal;">
+                    <input type="checkbox" id="select-all-fav-cb" style="width:18px; height:18px; accent-color:var(--primary-color); cursor:pointer;" onchange="toggleSelectAll(this.checked)">
+                    すべて選択
+                </label>
+            </div>
+            <div class="image-grid" style="margin-top: 16px;">
+                <div class="image-item dl-item" style="position: relative; display: block;" data-img-id="img1">
+                    <input type="checkbox" class="dl-checkbox" style="display:none; position:absolute; top:8px; left:8px; z-index:10; width:22px; height:22px; cursor:pointer;" onclick="event.stopPropagation(); updateSaveBarCount();">
+                    <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image1.jpg" alt="画像 1" class="image-item-img" style="object-fit: cover;"></a>
+                    <button class="fav-btn fav-active" onclick="toggleFav(this)" title="お気に入り"><i class="fa-heart fa-solid"></i></button>
+                </div>
+                <div class="image-item dl-item" style="position: relative; display: block;" data-img-id="img2">
+                    <input type="checkbox" class="dl-checkbox" style="display:none; position:absolute; top:8px; left:8px; z-index:10; width:22px; height:22px; cursor:pointer;" onclick="event.stopPropagation(); updateSaveBarCount();">
+                    <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image2.jpg" alt="画像 2" class="image-item-img" style="object-fit: cover;"></a>
+                    <button class="fav-btn fav-active" onclick="toggleFav(this)" title="お気に入り"><i class="fa-heart fa-solid"></i></button>
+                </div>
+                <div class="image-item dl-item" style="position: relative; display: block;" data-img-id="img5">
+                    <input type="checkbox" class="dl-checkbox" style="display:none; position:absolute; top:8px; left:8px; z-index:10; width:22px; height:22px; cursor:pointer;" onclick="event.stopPropagation(); updateSaveBarCount();">
+                    <a href="24_image_modal.html" class="dl-link"><img src="../../img/album/xmas/image5.jpg" alt="画像 5" class="image-item-img" style="object-fit: cover;"></a>
+                    <button class="fav-btn fav-active" onclick="toggleFav(this)" title="お気に入り"><i class="fa-heart fa-solid"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let isDownloadMode = false;
+            let isBestMode = false;
+            let currentTab = 'all';
+
+            function switchTab(tab) {
+                exitDownloadMode();
+                exitEditMode();
+                exitBestMode();
+                document.getElementById('tab-all').classList.remove('active');
+                document.getElementById('tab-mine').classList.remove('active');
+                document.getElementById('tab-fav').classList.remove('active');
+                document.getElementById('all-photos-wrapper').style.display = 'none';
+                document.getElementById('mine-photos-wrapper').style.display = 'none';
+                document.getElementById('fav-photos-wrapper').style.display = 'none';
+                toggleEditMode(false);
+                currentTab = tab;
+                if (tab === 'all') {
+                    document.getElementById('tab-all').classList.add('active');
+                    document.getElementById('all-photos-wrapper').style.display = 'block';
+                } else if (tab === 'mine') {
+                    document.getElementById('tab-mine').classList.add('active');
+                    document.getElementById('mine-photos-wrapper').style.display = 'block';
+                } else if (tab === 'fav') {
+                    document.getElementById('tab-fav').classList.add('active');
+                    document.getElementById('fav-photos-wrapper').style.display = 'block';
+                }
+            }
+
+            function toggleFav(btn) {
+                if (isDownloadMode) return;
+                const item = btn.closest('.image-item');
+                const imgId = item ? item.dataset.imgId : null;
+                const nowActive = btn.classList.contains('fav-active');
+                
+                // 同じdata-img-idを持つ全タブのハートを同期更新
+                if (imgId) {
+                    document.querySelectorAll('[data-img-id="' + imgId + '"] .fav-btn').forEach(b => {
+                        if (nowActive) {
+                            b.classList.remove('fav-active');
+                            // もしお気に入りタブ内にいる場合、画像を半透明にする
+                            if (currentTab === 'fav' && b.closest('#fav-photos-wrapper')) {
+                                b.closest('.image-item').style.opacity = '0.5';
+                            }
+                        } else {
+                            b.classList.add('fav-active');
+                            if (currentTab === 'fav' && b.closest('#fav-photos-wrapper')) {
+                                b.closest('.image-item').style.opacity = '1';
+                            }
+                        }
+                    });
+                } else {
+                    btn.classList.toggle('fav-active');
+                }
+            }
+
+            // ===== ダウンロード機能 =====
+            function enterDownloadMode() {
+                exitEditMode();
+                exitBestMode();
+                isDownloadMode = true;
+
+                // 現在のタブに応じてヘッダーを切り替える
+                if (currentTab === 'all') {
+                    document.getElementById('all-normal-header').style.display = 'none';
+                    document.getElementById('all-select-header').style.display = 'flex';
+                    document.getElementById('select-all-cb').checked = false;
+                } else if (currentTab === 'mine') {
+                    document.getElementById('mine-normal-header').style.display = 'none';
+                    document.getElementById('mine-select-header').style.display = 'flex';
+                    document.getElementById('select-all-mine-cb').checked = false;
+                } else if (currentTab === 'fav') {
+                    document.getElementById('fav-normal-header').style.display = 'none';
+                    document.getElementById('fav-select-header').style.display = 'flex';
+                    document.getElementById('select-all-fav-cb').checked = false;
+                }
+
+                const wrapper = getCurrentWrapper();
+                wrapper.classList.add('is-selecting');
+                const items = wrapper.querySelectorAll('.dl-item');
+                items.forEach(item => {
+                    const cb = item.querySelector('.dl-checkbox');
+                    if (cb) { cb.style.display = 'block'; cb.checked = false; }
+                    const link = item.querySelector('.dl-link');
+                    if (link) link.style.pointerEvents = 'none';
+                    item.onclick = function(e) {
+                        if (e.target.classList.contains('dl-checkbox')) return;
+                        const cb = this.querySelector('.dl-checkbox');
+                        if (cb) { cb.checked = !cb.checked; updateSaveBarCount(); }
+                    };
+                });
+
+                document.getElementById('download-action-bar').style.display = 'flex';
+                document.getElementById('upload-fab').style.display = 'none';
+                updateSaveBarCount();
+            }
+
+            function exitDownloadMode() {
+                if (!isDownloadMode) return;
+                isDownloadMode = false;
+                
+                const wrapper = getCurrentWrapper();
+                if (wrapper) wrapper.classList.remove('is-selecting');
+
+                // すべてのヘッダーを通常表示に戻す
+                const allNormal = document.getElementById('all-normal-header');
+                const allSelect = document.getElementById('all-select-header');
+                const mineNormal = document.getElementById('mine-normal-header');
+                const mineSelect = document.getElementById('mine-select-header');
+                const favNormal = document.getElementById('fav-normal-header');
+                const favSelect = document.getElementById('fav-select-header');
+                if (allNormal) allNormal.style.display = 'flex';
+                if (allSelect) allSelect.style.display = 'none';
+                if (mineNormal) mineNormal.style.display = 'flex';
+                if (mineSelect) mineSelect.style.display = 'none';
+                if (favNormal) favNormal.style.display = 'flex';
+                if (favSelect) favSelect.style.display = 'none';
+
+                // チェックボックスを非表示・リンク復元
+                document.querySelectorAll('.dl-item').forEach(item => {
+                    const cb = item.querySelector('.dl-checkbox');
+                    if (cb) { cb.style.display = 'none'; cb.checked = false; }
+                    const link = item.querySelector('.dl-link');
+                    if (link) link.style.pointerEvents = '';
+                    item.onclick = null;
+                });
+
+                document.getElementById('download-action-bar').style.display = 'none';
+                document.getElementById('upload-fab').style.display = 'flex';
+            }
+
+            function getCurrentWrapper() {
+                return document.getElementById(
+                    currentTab === 'all' ? 'all-photos-wrapper' :
+                    currentTab === 'mine' ? 'mine-photos-wrapper' : 'fav-photos-wrapper'
+                );
+            }
+
+            function toggleSelectAll(checked) {
+                const wrapper = getCurrentWrapper();
+                wrapper.querySelectorAll('.dl-checkbox').forEach(cb => { cb.checked = checked; });
+                updateSaveBarCount();
+            }
+
+            function updateSaveBarCount() {
+                const count = document.querySelectorAll('.dl-checkbox:checked').length;
+                const saveBtn = document.getElementById('save-selected-btn');
+                if (count > 0) {
+                    saveBtn.textContent = '保存する（' + count + '枚）';
+                    saveBtn.disabled = false;
+                    saveBtn.style.opacity = '1';
+                } else {
+                    saveBtn.textContent = '保存する';
+                    saveBtn.disabled = true;
+                    saveBtn.style.opacity = '0.45';
+                }
+            }
+
+            function saveSelectedImages() {
+                const checked = document.querySelectorAll('.dl-checkbox:checked');
+                if (checked.length === 0) return;
+                const count = checked.length;
+                exitDownloadMode();
+                showToast('保存完了');
+            }
+
+            function showToast(message) {
+                const toast = document.getElementById('save-toast');
+                toast.textContent = message;
+                toast.classList.add('show');
+                setTimeout(() => { toast.classList.remove('show'); }, 2500);
+            }
+
+            function toggleEditMode(isEdit) {
+                // 退汿した toggleEditMode は enterEditMode/exitEditMode に分離
+                if (isEdit) enterEditMode(); else exitEditMode();
+            }
+
+            function enterEditMode() {
+                exitDownloadMode(); // 他モードのリセット
+                exitBestMode();
+                isDownloadMode = false;
+                const normalHeader = document.getElementById('mine-normal-header');
+                const editHeader = document.getElementById('mine-edit-header');
+                const checkboxes = document.querySelectorAll('.delete-checkbox');
+                const imageItems = document.querySelectorAll('.mine-image-item');
+                normalHeader.style.display = 'none';
+                editHeader.style.display = 'flex';
+                document.getElementById('mine-photos-wrapper').classList.add('is-selecting');
+                document.getElementById('select-all-edit-cb').checked = false;
+                checkboxes.forEach(cb => { cb.style.display = 'block'; cb.checked = false; });
+                updateEditBarCount();
+                // 編集アクションバーを表示
+                document.getElementById('edit-action-bar').style.display = 'flex';
+                document.getElementById('upload-fab').style.display = 'none';
+                // 画像タップでチェックをトグル
+                imageItems.forEach(item => {
+                    item.onclick = function(e) {
+                        if (e.target.tagName === 'INPUT') return;
+                        e.preventDefault();
+                        const cb = this.querySelector('.delete-checkbox');
+                        if (cb) { cb.checked = !cb.checked; updateEditBarCount(); }
+                    };
+                });
+            }
+
+            function exitEditMode() {
+                const normalHeader = document.getElementById('mine-normal-header');
+                const editHeader = document.getElementById('mine-edit-header');
+                const checkboxes = document.querySelectorAll('.delete-checkbox');
+                const imageItems = document.querySelectorAll('.mine-image-item');
+                if (normalHeader) normalHeader.style.display = 'flex';
+                if (editHeader) editHeader.style.display = 'none';
+                document.getElementById('mine-photos-wrapper').classList.remove('is-selecting');
+                checkboxes.forEach(cb => { cb.style.display = 'none'; cb.checked = false; });
+                imageItems.forEach(item => { item.onclick = null; });
+                document.getElementById('edit-action-bar').style.display = 'none';
+                document.getElementById('upload-fab').style.display = 'flex';
+            }
+
+            function toggleSelectAllEdit(checked) {
+                document.querySelectorAll('.delete-checkbox').forEach(cb => { cb.checked = checked; });
+                updateEditBarCount();
+            }
+
+            function updateEditBarCount() {
+                const count = document.querySelectorAll('.delete-checkbox:checked').length;
+                const deleteBtn = document.getElementById('delete-selected-btn');
+                if (count > 0) {
+                    deleteBtn.textContent = '削除する（' + count + '枚）';
+                    deleteBtn.disabled = false;
+                    deleteBtn.style.opacity = '1';
+                } else {
+                    deleteBtn.textContent = '削除する';
+                    deleteBtn.disabled = true;
+                    deleteBtn.style.opacity = '0.45';
+                }
+            }
+
+            function deleteSelected() {
+                const checkboxes = document.querySelectorAll('input[name="delete_img"]:checked');
+                if (checkboxes.length === 0) return;
+                if (confirm(checkboxes.length + '枚の画像を削除しますか？')) {
+                    checkboxes.forEach(cb => {
+                        cb.closest('.image-item').style.display = 'none';
+                    });
+                    exitEditMode();
+                    showToast('削除完了');
+                }
+            }
+
+            // ===== おすすめ機能 =====
+            function enterBestMode() {
+                exitDownloadMode();
+                exitEditMode();
+                isBestMode = true;
+                document.getElementById('mine-photos-wrapper').classList.add('is-selecting');
+                
+                document.getElementById('mine-normal-header').style.display = 'none';
+                document.getElementById('mine-best-header').style.display = 'flex';
+                document.querySelectorAll('.mine-image-grid').forEach(grid => grid.classList.add('best-mode'));
+                
+                // FABと他アクションバーを隠す
+                document.getElementById('upload-fab').style.display = 'none';
+                document.getElementById('best-action-bar').style.display = 'flex';
+                
+                // 画像リンクを無効化し、UIを表示
+                const items = document.querySelectorAll('.mine-image-item');
+                items.forEach(item => {
+                    const selector = item.querySelector('.best-selector');
+                    if (selector) selector.style.display = 'flex';
+                    const link = item.querySelector('.dl-link');
+                    if (link) link.style.pointerEvents = 'none';
+                    const favBtn = item.querySelector('.fav-btn');
+                    if (favBtn) {
+                        favBtn.style.pointerEvents = 'none';
+                        favBtn.style.display = 'none';
+                    }
+                });
+                updateBestBarCount();
+            }
+
+            function exitBestMode() {
+                if (!isBestMode) return;
+                isBestMode = false;
+                document.getElementById('mine-photos-wrapper').classList.remove('is-selecting');
+                
+                document.getElementById('mine-normal-header').style.display = 'flex';
+                const bestHeader = document.getElementById('mine-best-header');
+                if(bestHeader) bestHeader.style.display = 'none';
+                document.querySelectorAll('.mine-image-grid').forEach(grid => grid.classList.remove('best-mode'));
+                
+                document.getElementById('upload-fab').style.display = 'flex';
+                document.getElementById('best-action-bar').style.display = 'none';
+                
+                const items = document.querySelectorAll('.mine-image-item');
+                items.forEach(item => {
+                    const selector = item.querySelector('.best-selector');
+                    if (selector) selector.style.display = 'none';
+                    const link = item.querySelector('.dl-link');
+                    if (link) link.style.pointerEvents = '';
+                    const favBtn = item.querySelector('.fav-btn');
+                    if (favBtn) {
+                        favBtn.style.pointerEvents = '';
+                        favBtn.style.display = '';
+                    }
+                    
+                    // 選択状態のリセット
+                    const stars = item.querySelectorAll('.bst-star');
+                    stars.forEach(s => s.classList.remove('active'));
+                });
+            }
+
+            // 星の選択ロジック（左から順に点灯）
+            function setBstRating(iconElem, rating, event) {
+                event.stopPropagation();
+                const container = iconElem.closest('.best-selector');
+                const icons = Array.from(container.querySelectorAll('.bst-icon'));
+                
+                const currentRating = parseInt(container.getAttribute('data-rating') || '0', 10);
+                // 同じ星を押した場合はクリアするトグル動作
+                const newRating = (currentRating === rating) ? 0 : rating;
+                container.setAttribute('data-rating', newRating);
+                
+                icons.forEach((icon, index) => {
+                    if (index < newRating) {
+                        icon.classList.add('active');
+                    } else {
+                        icon.classList.remove('active');
+                    }
+                });
+                
+                updateBestBarCount();
+            }
+
+            function updateBestBarCount() {
+                const count = Array.from(document.querySelectorAll('.best-selector')).filter(c => parseInt(c.getAttribute('data-rating') || '0') > 0).length;
+                const commitBtn = document.getElementById('save-best-btn');
+                commitBtn.textContent = '確定';
+                if (count > 0) {
+                    commitBtn.disabled = false;
+                    commitBtn.style.opacity = '1';
+                } else {
+                    commitBtn.disabled = true;
+                    commitBtn.style.opacity = '0.45';
+                }
+            }
+            
+            function saveBestshot() {
+                const count = Array.from(document.querySelectorAll('.best-selector')).filter(c => parseInt(c.getAttribute('data-rating') || '0') > 0).length;
+                if (count === 0) return;
+                exitBestMode();
+                showToast(count + '枚のおすすめを確定しました');
+            }
+
+
+
+        </script>
+
+        
+    </div>
+
+    <!-- 画像保存下部固定アクションバー -->
+    <div id="download-action-bar" style="display:none; position:fixed; bottom:60px; left:50%; transform:translateX(-50%); width:100%; max-width:480px; background:#fff; border-top:1px solid var(--border-color); padding:12px 16px; box-shadow:0 -2px 12px rgba(0,0,0,0.12); z-index:200; gap:10px; align-items:center; box-sizing:border-box;">
+        <button onclick="exitDownloadMode()" class="btn btn--outline" style="flex:1; border:1px solid var(--primary-color); color:var(--primary-color); background:#fff; padding:11px 0; font-size:0.95rem;">キャンセル</button>
+        <button id="save-selected-btn" onclick="saveSelectedImages()" class="btn btn--primary" disabled style="flex:2; padding:11px 0; font-size:0.95rem; display:flex; align-items:center; justify-content:center; gap:6px; opacity:0.45;">保存する</button>
+    </div>
+
+    <!-- 編集（削除）下部固定アクションバー -->
+    <div id="edit-action-bar" style="display:none; position:fixed; bottom:60px; left:50%; transform:translateX(-50%); width:100%; max-width:480px; background:#fff; border-top:1px solid var(--border-color); padding:12px 16px; box-shadow:0 -2px 12px rgba(0,0,0,0.12); z-index:200; gap:10px; align-items:center; box-sizing:border-box;">
+        <button onclick="exitEditMode()" class="btn btn--outline" style="flex:1; border:1px solid var(--primary-color); color:var(--primary-color); background:#fff; padding:11px 0; font-size:0.95rem;">キャンセル</button>
+        <button id="delete-selected-btn" onclick="deleteSelected()" disabled style="flex:2; padding:11px 0; font-size:0.95rem; background:var(--error); color:#fff; border:none; border-radius:4px; cursor:pointer; opacity:0.45;">削除する</button>
+    </div>
+
+    <!-- おすすめ下部固定アクションバー -->
+    <div id="best-action-bar" style="display:none; position:fixed; bottom:60px; left:50%; transform:translateX(-50%); width:100%; max-width:480px; background:#fff; border-top:1px solid var(--border-color); padding:12px 16px; box-shadow:0 -2px 12px rgba(0,0,0,0.12); z-index:200; gap:10px; align-items:center; box-sizing:border-box;">
+        <button onclick="exitBestMode()" class="btn btn--outline" style="flex:1; border:1px solid var(--primary-color); color:var(--primary-color); background:#fff; padding:11px 0; font-size:0.95rem;">キャンセル</button>
+        <button id="save-best-btn" onclick="saveBestshot()" disabled style="flex:2; padding:11px 0; font-size:0.95rem; background:var(--primary-color); color:#fff; border:none; border-radius:4px; cursor:pointer; opacity:0.45;">確定</button>
+    </div>
+
+    <!-- 完了トースト -->
+    <div id="save-toast" style="position:fixed; bottom:130px; left:50%; transform:translateX(-50%) translateY(20px); background:rgba(30,30,30,0.88); color:#fff; padding:12px 24px; border-radius:24px; font-size:0.9rem; z-index:300; opacity:0; transition:opacity 0.3s, transform 0.3s; pointer-events:none; white-space:nowrap;"></div>
+
+    <!-- 画像アップロード FAB -->
+    <a href="23_image_upload.html" id="upload-fab" style="position:fixed; right:max(20px, calc(50vw - 240px + 20px)); bottom:80px; height:48px; padding: 0 20px; background:var(--primary-color); border-radius:24px; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 14px rgba(0,0,0,0.25); z-index:150; text-decoration:none; color:#fff; font-size:0.95rem; font-weight:bold; transition:opacity 0.2s, transform 0.2s; gap: 8px;">
+        <i class="fa-solid fa-images" style="font-size: 1.2rem;"></i>
+        <span>画像追加</span>
+    </a>
+
+
+    <!-- SP固定フッター -->
+    <nav class="footer-nav">
+        <a href="../home/06_home.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-house" style="color: var(--primary-color);"></i></div>
+            <span>HOME</span>
+        </a>
+
+        <a href="../album/21_album_list.html" class="footer-nav__item active">
+            <div class="footer-nav__icon"><i class="fa-solid fa-camera" style="color: var(--primary-color);"></i></div>
+            <span>アルバム</span>
+        </a>
+
+        <a href="../board/26_category_list.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-comments" style="color: var(--primary-color);"></i></div>
+            <span>掲示板</span>
+        </a>
+
+        <a href="../search/18_search_top.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-magnifying-glass" style="color: var(--primary-color);"></i></div>
+            <span>検索</span>
+        </a>
+        <a href="../member/07_mypage.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-user" style="color: var(--primary-color);"></i></div>
+            <span>マイページ</span>
+        </a>
+    </nav>
+</body>
+</html>

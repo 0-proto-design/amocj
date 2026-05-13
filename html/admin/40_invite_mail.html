@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>招待メール送信 - AMOC管理者</title>
+    <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .email-input-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .email-input-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .email-input-num {
+            width: 25px;
+            color: #787c82;
+            font-weight: bold;
+            text-align: right;
+        }
+        .add-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-top: 20px;
+            border-top: 1px solid #f0f0f1;
+        }
+        .status-badge {
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        .status-sent { background-color: #dcfce7; color: #166534; }
+        .status-error { background-color: #fee2e2; color: #991b1b; }
+        .status-pending { background-color: #fef9c3; color: #854d0e; }
+
+        /* New styles for the updated layout */
+        .email-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        .admin-input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .admin-input::placeholder {
+            color: #ccc;
+        }
+    </style>
+</head>
+<body class="admin-body">
+
+    <!-- サイドバー -->
+    <div class="admin-sidebar">
+        <div class="admin-logo">AMOC 管理者</div>
+        <div class="admin-nav">
+            <div class="admin-nav-group">会員管理</div>
+            <!-- <a href="33_member_list.html">会員一覧</a>
+            <a href="37_application_list.html">入会申請一覧 <span class="admin-badge">3</span></a>
+            <a href="34_account_create.html">新規アカウント作成</a> -->
+            <a href="40_invite_mail.html" class="active">招待メール送信</a>
+            <a href="42_application_approval.html" style="display: none !important; justify-content: space-between; align-items: center;">
+                申請承認管理
+                <span style="background-color: #e53e3e; color: white; border-radius: 50%; min-width: 18px; height: 18px; font-size: 0.7rem; display: flex; justify-content: center; align-items: center; font-weight: bold; padding: 2px;">5</span>
+            </a>
+            
+            <!-- <div class="admin-nav-group">アルバム管理</div>
+            <a href="31_album_create.html">アルバム新規作成</a>
+            <a href="#">アルバム一覧 (共通)</a>
+            
+            <div class="admin-nav-group">設定</div>
+            <a href="39_mail_settings.html">承認・却下メール設定</a>
+            <a href="41_invite_mail_template.html">招待メール雛形設定</a> -->
+        </div>
+    </div>
+
+    <!-- メインコンテンツ -->
+    <div class="admin-main">
+        <div class="admin-header">
+            <div>こんにちは、管理者 さん</div>
+        </div>
+
+        <h1 class="admin-title">
+            <i class="fa-solid fa-paper-plane"></i> 招待メール送信
+        </h1>
+
+        <div class="admin-panel">
+            <div class="admin-panel-title">新規送信設定</div>
+            
+            <div id="emailInputContainer" class="email-grid">
+                <!-- JSで動的に生成 -->
+            </div>
+
+            <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid #eee; display: flex; justify-content: flex-end; align-items: center;">
+                <button class="admin-btn admin-btn-primary" style="padding: 12px 30px; font-size: 1rem;" onclick="alert('招待メールの送信処理を開始しました。')">
+                    <i class="fa-solid fa-paper-plane" style="margin-right: 8px;"></i>招待メールを送信する
+                </button>
+            </div>
+        </div>
+
+        <div class="admin-panel">
+            <div class="admin-panel-title">送信履歴</div>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>送信先メールアドレス</th>
+                        <th>送信日時</th>
+                        <th>ステータス</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="historyTableBody">
+                    <!-- JSまたは手動で10件追加 -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const currentInputCount = 10;
+
+        function renderInputFields() {
+            const container = document.getElementById('emailInputContainer');
+            container.innerHTML = '';
+            
+            const half = Math.ceil(currentInputCount / 2);
+            const leftCol = [];
+            const rightCol = [];
+            for (let i = 1; i <= currentInputCount; i++) {
+                if (i <= half) leftCol.push(i);
+                else rightCol.push(i);
+            }
+
+            for (let i = 0; i < half; i++) {
+                // 左列
+                container.appendChild(createInputField(leftCol[i]));
+                // 右列（あれば）
+                if (rightCol[i]) {
+                    container.appendChild(createInputField(rightCol[i]));
+                }
+            }
+        }
+
+        function createInputField(num) {
+            const div = document.createElement('div');
+            div.className = 'form-group';
+            div.style.marginBottom = '10px';
+            div.innerHTML = `
+                <div style="display: flex; align-items: center;">
+                    <span style="font-weight: bold; width: 30px; color: #444; font-size: 0.9rem;">${num}.</span>
+                    <input type="email" class="admin-input" placeholder="example${num}@email.com" style="margin-bottom: 0;">
+                </div>
+            `;
+            return div;
+        }
+
+        function renderHistory() {
+            const historyData = [
+                { email: 'yamada@example.com', date: '2026/03/24 14:20', status: 'sent', statusLabel: '送信済み' },
+                { email: 'sato.test@example.jp', date: '2026/03/24 10:05', status: 'error', statusLabel: 'エラー' },
+                { email: 'suzuki.ichiro@example.com', date: '2026/03/23 16:45', status: 'sent', statusLabel: '送信済み' },
+                { email: 'tanaka.k@gmail.com', date: '2026/03/23 11:30', status: 'sent', statusLabel: '送信済み' },
+                { email: 'ito.hiroshi@example.org', date: '2026/03/22 15:10', status: 'sent', statusLabel: '送信済み' },
+                { email: 'watanabe.m@example.com', date: '2026/03/22 09:25', status: 'sent', statusLabel: '送信済み' },
+                { email: 'kobayashi.s@test.jp', date: '2026/03/21 14:50', status: 'error', statusLabel: 'エラー' },
+                { email: 'kato.yuki@example.com', date: '2026/03/21 10:15', status: 'sent', statusLabel: '送信済み' },
+                { email: 'yamaguchi.t@example.com', date: '2026/03/20 16:40', status: 'sent', statusLabel: '送信済み' },
+                { email: 'saito.jun@example.com', date: '2026/03/20 13:05', status: 'sent', statusLabel: '送信済み' }
+            ];
+
+            const tbody = document.getElementById('historyTableBody');
+            tbody.innerHTML = historyData.map(item => `
+                <tr>
+                    <td>${item.email}</td>
+                    <td>${item.date}</td>
+                    <td><span class="status-badge status-${item.status}">${item.statusLabel}</span></td>
+                    <td><button class="admin-btn admin-btn-secondary">再送信</button></td>
+                </tr>
+            `).join('');
+        }
+
+        // 初期表示
+        renderInputFields();
+        renderHistory();
+    </script>
+</body>
+</html>

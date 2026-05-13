@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ログイン - AMOC会員サイト</title>
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/common.css">
+    <link rel="stylesheet" href="../../css/auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-color">
+    <header class="header">
+        <h1 class="header__title" style="font-size: 1.1rem; text-align: center; width: 100%;">AMOC/J Members</h1>
+    </header>
+
+    <div style="background-color: var(--white);">
+        <h2 class="page-title" style="margin: 0 16px; padding: 16px 0 8px; font-size: 1.2rem; font-weight: bold; color: var(--primary-color); border-bottom: 2px solid var(--primary-color);">ログイン</h2>
+    </div>
+<div class="container">
+        <div class="auth-container">
+            <div class="auth-logo" style="text-align: center; margin-bottom: 24px;">
+                <img src="../../img/logo.png" alt="AMOC/J Members Logo" style="max-height: 80px; margin-bottom: 16px;">
+                <div class="auth-logo-text">AMOC/J Members</div>
+                <p class="text-muted mt-1">会員ログイン</p>
+            </div>
+
+            <form>
+                <div class="form-group">
+                    <label class="form-label">メールアドレス（ID）</label>
+                    <input type="email" class="form-input" placeholder="mail@example.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">パスワード</label>
+                    <input type="password" class="form-input" placeholder="パスワードを入力">
+                </div>
+                
+                <div class="mt-3">
+                    <button type="button" class="btn btn--primary" onclick="location.href='../home/06_home.html'">ログインする</button>
+                </div>
+            </form>
+
+            <div class="auth-links">
+                <div class="mb-1"><a href="04_password_reset.html">パスワードをお忘れの方</a></div>
+                <div class="mt-3">
+                    <p class="text-sm text-muted mb-1">会員登録がお済みでない方</p>
+                    <a href="02_register.html" class="btn btn--secondary" style="text-decoration: none;">新規会員登録へ</a>
+                </div>
+            </div>
+            
+            
+        </div>
+    </div>
+</body>
+</html>

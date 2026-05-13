@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>招待メール雛形設定 - AMOC管理者</title>
+    <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="admin-body">
+
+    <!-- サイドバー -->
+    <div class="admin-sidebar">
+        <div class="admin-logo">AMOC 管理者</div>
+        <div class="admin-nav">
+            <div class="admin-nav-group">会員管理</div>
+            <a href="33_member_list.html">会員一覧</a>
+            <a href="37_application_list.html">入会申請一覧 <span class="admin-badge">3</span></a>
+            <a href="34_account_create.html">新規アカウント作成</a>
+            <a href="40_invite_mail.html">招待メール送信</a>
+
+            <div class="admin-nav-group">アルバム管理</div>
+            <a href="31_album_create.html">アルバム新規作成</a>
+            <a href="#">アルバム一覧 (共通)</a>
+
+            <div class="admin-nav-group">設定</div>
+            <a href="39_mail_settings.html">承認・却下メール設定</a>
+            <a href="41_invite_mail_template.html" class="active">招待メール雛形設定</a>
+        </div>
+    </div>
+
+    <!-- メインコンテンツ -->
+    <div class="admin-main">
+        <div class="admin-header">
+            <div>こんにちは、管理者 さん</div>
+        </div>
+
+        <h1 class="admin-title">招待メール雛形設定</h1>
+
+        <!-- 変数の説明 -->
+        <div class="admin-panel" style="max-width: 800px; background: #f6f7f7; border: 1px solid #c3c4c7; box-shadow: none; margin-bottom: 24px;">
+            <p style="margin: 0; font-size: 12px; color: #50575e; line-height: 1.8;">
+                以下の変数（自動置換タグ）を本文・件名内で使用できます。<br>
+                <code>{name}</code>：対象者氏名 &nbsp;
+                <code>{invite_url}</code>：招待URL &nbsp;
+                <code>{expire_hours}</code>：URLの有効時間 &nbsp;
+                <code>{sender_name}</code>：送信者（管理者）名
+            </p>
+        </div>
+
+        <!-- 雛形編集フォーム（1つのみ） -->
+        <div class="admin-panel" style="max-width: 800px;">
+            <div class="admin-panel-title" style="display: flex; justify-content: space-between; align-items: center;">
+                <span>招待メール雛形</span>
+                <span style="font-size: 11px; color: #787c82; font-weight: normal;">最終更新: 2026/03/12</span>
+            </div>
+
+            <div class="admin-form-group">
+                <label class="admin-form-label">件名 <span style="color: #d63638;">*</span></label>
+                <input type="text" class="admin-form-input" style="max-width: 100%;" value="【AMOC/J】会員サイトへのご招待">
+            </div>
+
+            <div class="admin-form-group">
+                <label class="admin-form-label">本文 <span style="color: #d63638;">*</span></label>
+                <textarea class="admin-form-textarea" style="max-width: 100%; min-height: 320px;">{name} 様
+
+このたびはAMOC（アストンマーティンオーナーズクラブ）の会員サイトにご招待いたします。
+
+以下のURLよりご登録ください（有効期限：{expire_hours}時間）。
+
+▼会員登録URL
+{invite_url}
+
+ご不明点がございましたら、事務局までお問い合わせください。
+
+========================
+AMOC 事務局
+Email: admin@amocj.org
+========================</textarea>
+            </div>
+
+            <div style="margin-top: 20px; display: flex; gap: 8px;">
+                <button type="button" class="admin-btn admin-btn-primary" onclick="alert('雛形を保存しました。')">
+                    <i class="fa-solid fa-floppy-disk"></i>&nbsp; 保存
+                </button>
+                <button type="button" class="admin-btn admin-btn-secondary" onclick="alert('プレビューを表示します。')">
+                    プレビュー
+                </button>
+            </div>
+        </div>
+
+        <div style="padding-bottom: 40px;"></div>
+    </div>
+</body>
+</html>

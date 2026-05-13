@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>会員アカウント一覧 - AMOC管理者</title>
+    <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="admin-body">
+
+    <!-- サイドバー -->
+    <div class="admin-sidebar">
+        <div class="admin-logo">AMOC 管理者</div>
+        <div class="admin-nav">
+            
+            
+            <div class="admin-nav-group">会員管理</div>
+            <a href="33_member_list.html" class="active">会員一覧</a>
+            <a href="37_application_list.html">入会申請一覧 <span class="admin-badge">3</span></a>
+            <a href="34_account_create.html">新規アカウント作成</a>
+            <a href="40_invite_mail.html">招待メール送信</a>
+            
+            <div class="admin-nav-group">アルバム管理</div>
+            <a href="31_album_create.html">アルバム新規作成</a>
+            <a href="#">アルバム一覧 (共通)</a>
+            
+            <div class="admin-nav-group">設定</div>
+            <a href="39_mail_settings.html">承認・却下メール設定</a>
+            <a href="41_invite_mail_template.html">招待メール雛形設定</a>
+        </div>
+    </div>
+
+    <!-- メインコンテンツ -->
+    <div class="admin-main">
+        <div class="admin-header">
+            <div>こんにちは、管理者 さん</div>
+        </div>
+
+        <h1 class="admin-title">
+            会員アカウント一覧
+            <a href="34_account_create.html" class="admin-btn admin-btn-secondary">新規追加</a>
+        </h1>
+
+        <!-- 入会申請アラート -->
+        <div style="background-color: #fff; border-left: 4px solid #d63638; padding: 12px 16px; margin-bottom: 20px; box-shadow: 0 1px 1px rgba(0,0,0,.04);">
+            <strong>3件の新しい入会申請があります。</strong> <a href="37_application_list.html" style="color: #2271b1; text-decoration: none; margin-left: 8px;">申請一覧を確認する</a>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div>
+                <select class="admin-form-input" style="width: auto; padding: 4px 8px;">
+                    <option>一括操作</option>
+                    <option>削除</option>
+                </select>
+                <button class="admin-btn admin-btn-secondary">適用</button>
+            </div>
+            
+            <div style="display: flex; gap: 8px;">
+                <input type="text" class="admin-form-input" placeholder="氏名、メアドで検索" style="padding: 4px 8px; max-width: 200px;">
+                <button class="admin-btn admin-btn-secondary">会員を検索</button>
+            </div>
+        </div>
+
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th style="width: 32px;"><input type="checkbox"></th>
+                    <th>氏名 / ニックネーム</th>
+                    <th>メールアドレス</th>
+                    <th>権限</th>
+                    <th>マイカー</th>
+                    <th>入会日</th>
+                    <th>最終ログイン日</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><input type="checkbox"></td>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <img src="../../img/user/yamada_taro.png" alt="山田 太郎" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;">
+                            <div>
+                                <strong><a href="35_member_detail.html" style="color: #2271b1; text-decoration: none;">山田 太郎</a></strong><br>
+                                <span style="color: #666; font-size: 0.9em;">taro_amoc</span>
+                            </div>
+                        </div>
+                        <div style="font-size: 11px; margin-top: 4px; display: flex; gap: 8px;">
+                            <a href="36_member_edit.html" style="color: #2271b1; text-decoration: none;">編集</a>
+                            <a href="35_member_detail.html" style="color: #2271b1; text-decoration: none;">表示</a>
+                        </div>
+                    </td>
+                    <td>taro@example.com</td>
+                    <td>一般会員</td>
+                    <td>
+                        <div class="admin-placeholder-img" style="width: 48px; height: 27px; padding: 0; border: none; background: none;">
+                            <img src="../../img/mycar/DB11-main.jpg" alt="DB11" style="width: 100%; height: 100%; object-fit: cover; border-radius: 2px;">
+                        </div>
+                        <div style="font-size: 0.8em; margin-top: 2px;">DB11</div>
+                    </td>
+                    <td>2026/01/15</td>
+                    <td>2026/03/09</td>
+                </tr>
+                <tr style="background-color: #f6f7f7;">
+                    <td><input type="checkbox"></td>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <img src="../../img/user/sato_jiro.png" alt="佐藤 次郎" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;">
+                            <div>
+                                <strong><a href="35_member_detail.html" style="color: #2271b1; text-decoration: none;">佐藤 次郎</a></strong><br>
+                                <span style="color: #666; font-size: 0.9em;">sato_vantage</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>jiro@example.com</td>
+                    <td>一般会員</td>
+                    <td>
+                        <div class="admin-placeholder-img" style="width: 48px; height: 27px; padding: 0; border: none; background: none;">
+                            <img src="../../img/mycar/Vantage-main.jpg" alt="Vantage" style="width: 100%; height: 100%; object-fit: cover; border-radius: 2px;">
+                        </div>
+                        <div style="font-size: 0.8em; margin-top: 2px;">Vantage</div>
+                    </td>
+                    <td>2025/11/20</td>
+                    <td>2026/03/08</td>
+                </tr>
+                <tr>
+                    <td><input type="checkbox"></td>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div class="admin-placeholder-img" style="width: 32px; height: 32px; border-radius: 50%;"></div>
+                            <div>
+                                <strong><a href="35_member_detail.html" style="color: #2271b1; text-decoration: none;">システム 管理者</a></strong><br>
+                                <span style="color: #666; font-size: 0.9em;">admin</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td>admin@amocj.org</td>
+                    <td><span style="font-weight: bold;">管理者</span></td>
+                    <td>-</td>
+                    <td>2020/01/01</td>
+                    <td>2026/03/09</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+</body>
+</html>

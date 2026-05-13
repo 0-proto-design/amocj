@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>検索 - AMOC会員サイト</title>
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/common.css">
+    <link rel="stylesheet" href="../../css/search.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        function switchSearchTab(tabName) {
+            // Reset tabs
+            document.getElementById('tab-users').classList.remove('active');
+            document.getElementById('tab-users').style.fontWeight = 'normal';
+            document.getElementById('tab-users').style.color = 'var(--text-sub)';
+            document.getElementById('tab-users').style.borderBottom = '2px solid transparent';
+            
+            document.getElementById('tab-cars').classList.remove('active');
+            document.getElementById('tab-cars').style.fontWeight = 'normal';
+            document.getElementById('tab-cars').style.color = 'var(--text-sub)';
+            document.getElementById('tab-cars').style.borderBottom = '2px solid transparent';
+            
+            // Hide contents
+            document.getElementById('content-users').style.display = 'none';
+            document.getElementById('content-cars').style.display = 'none';
+            
+            // Show selected tab
+            const activeTab = document.getElementById('tab-' + tabName);
+            activeTab.classList.add('active');
+            activeTab.style.fontWeight = 'bold';
+            activeTab.style.color = 'var(--primary-color)';
+            activeTab.style.borderBottom = '2px solid var(--primary-color)';
+            
+            document.getElementById('content-' + tabName).style.display = 'block';
+        }
+    </script>
+</head>
+<body class="bg-color">
+        <header class="header">
+        <input type="checkbox" id="drawer-check">
+        <label for="drawer-check" class="hamburger">
+            <span></span>
+            <span></span>
+        </label>
+        <nav class="drawer-menu">
+            <ul>
+                <li><a href="../home/06_home.html"><i class="fa-solid fa-house" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>HOME</a></li>
+                <li><a href="../album/21_album_list.html"><i class="fa-solid fa-camera" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>アルバム</a></li>
+                <li><a href="../board/26_category_list.html"><i class="fa-solid fa-comments" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>掲示板</a></li>
+                <li><a href="../search/18_search_top.html"><i class="fa-solid fa-magnifying-glass" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>検索</a></li>
+                <li><a href="../member/07_mypage.html"><i class="fa-solid fa-user" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>マイページ</a></li>
+                <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdr3CRaav_6of1nap0Kqz7N19qOx1hWRCr9FX1vVh30RVUd9A/viewform" target="_blank"><i class="fa-solid fa-envelope" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>お問い合わせ</a></li>
+                <li><a href="../member/12_settings.html"><i class="fa-solid fa-gear" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>設定</a></li>
+                <li><a href="../auth/01_login.html"><i class="fa-solid fa-right-from-bracket" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>ログアウト</a></li>
+                <li><a href="https://amocj.org/" target="_blank"><i class="fa-solid fa-globe" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>AMOC/J Webサイト</a></li>
+            </ul>
+        </nav>
+        <h1 class="header__title" style="font-size: 1.1rem;">AMOC/J Members</h1>
+        <div style="display: flex; gap: 16px; align-items: center;">
+            <a href="../home/16_notification.html" style="color: white; position: relative; text-decoration: none; font-size: 1.2rem;">
+                <i class="fa-solid fa-bell"></i>
+            </a>
+            
+        </div>
+    </header>
+
+    <div style="background-color: var(--white);">
+        <h2 class="page-title" style="margin: 0 16px; padding: 16px 0 8px; font-size: 1.2rem; font-weight: bold; color: var(--primary-color); border-bottom: 2px solid var(--primary-color);">検索</h2>
+        <div class="breadcrumb" style="padding: 8px 16px; font-size: 0.85rem; color: var(--text-sub); display: flex; align-items: center; gap: 8px;">
+            <a href="../home/06_home.html" style="color: var(--primary-color); text-decoration: none;"><i class="fa-solid fa-house"></i> HOME</a>
+            <span>&gt;</span>
+            <a href="#" style="color: var(--primary-color); text-decoration: none; font-weight: bold; pointer-events: none;">検索</a>
+        </div>
+    </div>
+<div class="container" style="padding: 0; padding-bottom: 80px;">
+        
+        <div class="search-header" style="padding-bottom: 0; border-bottom: none;">
+            <div class="search-bar" style="margin-bottom: 12px;">
+                <input type="text" class="search-input" placeholder="車の特徴やユーザー名で検索">
+                <button class="btn btn--primary" style="width: auto; padding: 6px 16px; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;"><span>検索</span><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            
+            <!-- 絞り込み (プルダウン化、検索窓の下) -->
+            <div style="margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+                <div style="font-weight: bold; color: var(--text-main); white-space: nowrap; font-size: 0.9rem;">車種で絞る</div>
+                <select class="form-input" style="padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-color); background-color: var(--white); width: 100%;">
+                    <option>すべて</option>
+                    <option>DB11</option>
+                    <option>Vantage</option>
+                    <option>DBX</option>
+                    <option>V12</option>
+                </select>
+            </div>
+            
+            <!-- タブUI -->
+            <div class="tabs" style="display: flex; border-bottom: 1px solid var(--border-color); margin-bottom: 16px;">
+                <div id="tab-users" class="tab active" style="flex: 1; text-align: center; padding: 12px 16px; font-weight: bold; color: var(--primary-color); border-bottom: 2px solid var(--primary-color); cursor: pointer;" onclick="switchSearchTab('users')">会員一覧</div>
+                <div id="tab-cars" class="tab" style="flex: 1; text-align: center; padding: 12px 16px; color: var(--text-sub); border-bottom: 2px solid transparent; cursor: pointer;" onclick="switchSearchTab('cars')">マイカー</div>
+            </div>
+            
+            <!-- ユーザー名ヒット領域 (検索時に表示) -->
+            <div style="margin-top: 12px; padding-top: 12px; border-top: 1px dotted var(--border-color); display: none;">
+                <div class="text-sm font-bold mb-1">ユーザー</div>
+                <div style="display: flex; gap: 8px;">
+                    <a href="19_user_detail.html" style="display: flex; align-items: center; background: #f0f0f0; padding: 4px 8px; border-radius: 16px;">
+                        <img src="../../img/user/yamada_taro.png" alt="山田 太郎" style="width: 24px; height: 24px; border-radius: 50%; margin-right: 4px; object-fit: cover;">
+                        <span class="text-sm">たろー</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 会員一覧コンテンツ（初期表示） -->
+        <div id="content-users" style="display: block; padding-top: 0; background-color: var(--white);">
+            <div>
+                <!-- 会員1 -->
+                <a href="19_user_detail.html" class="user-list-item" style="text-decoration: none; color: inherit; display: flex; align-items: center; padding: 16px 0; margin: 0 16px; border-bottom: 1px solid var(--border-color);">
+                    <img src="../../img/user/sato_jiro.png" alt="佐藤 次郎" class="user-list-icon" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin-right: 16px;">
+                    <div class="user-list-name" style="flex: 1; display: flex; align-items: center; gap: 8px;">
+                        <div style="display: flex; flex-direction: column;">
+                            <span style="font-size: 0.75rem; color: var(--primary-color); font-weight: bold; margin-bottom: 2px;">関東支部長</span>
+                            <div style="display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;">
+                                <span>佐藤 次郎</span>
+                                <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: normal;">（じろきち）</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="color: var(--text-sub); font-size: 1.2rem;">→</div>
+                </a>
+                
+                <!-- 会員2 -->
+                <a href="19_user_detail.html" class="user-list-item" style="text-decoration: none; color: inherit; display: flex; align-items: center; padding: 16px 0; margin: 0 16px; border-bottom: 1px solid var(--border-color);">
+                    <img src="../../img/user/tanaka_saburo.png" alt="田中 三郎" class="user-list-icon" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin-right: 16px;">
+                    <div class="user-list-name" style="flex: 1; display: flex; align-items: center; gap: 8px;">
+                        <div style="display: flex; flex-direction: column;">
+                            <div style="display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;">
+                                <span>田中 三郎</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="color: var(--text-sub); font-size: 1.2rem;">→</div>
+                </a>
+                
+                <!-- 会員3 -->
+                <a href="19_user_detail.html" class="user-list-item" style="text-decoration: none; color: inherit; display: flex; align-items: center; padding: 16px 0; margin: 0 16px; border-bottom: 1px solid var(--border-color);">
+                    <img src="../../img/user/suzuki_shiro.png" alt="鈴木 四郎" class="user-list-icon" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; margin-right: 16px;">
+                    <div class="user-list-name" style="flex: 1; display: flex; align-items: center; gap: 8px;">
+                        <div style="display: flex; flex-direction: column;">
+                            <div style="display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;">
+                                <span>鈴木 四郎</span>
+                                <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: normal;">（すーさん）</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="color: var(--text-sub); font-size: 1.2rem;">→</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- マイカー一覧コンテンツ（初期非表示） -->
+        <div id="content-cars" style="display: none;">
+            <div class="search-result-count">
+                検索結果: 124件
+            </div>
+
+            <div class="search-grid">
+                <a href="20_car_detail_other.html" class="search-item">
+                    <img src="../../img/mycar/Vantage-main.jpg" alt="マイカー画像" class="search-item-img" style="object-fit: cover;">
+                    <div class="search-item-info">
+                        <img src="../../img/user/sato_jiro.png" alt="佐藤 次郎" class="search-item-icon" style="object-fit: cover;">
+                        <div class="search-item-name">佐藤 次郎</div>
+                    </div>
+                </a>
+                <a href="20_car_detail_other.html" class="search-item">
+                    <img src="../../img/mycar/tanaka_saburo-mycar.jpg" alt="マイカー画像" class="search-item-img" style="object-fit: cover;">
+                    <div class="search-item-info">
+                        <img src="../../img/user/tanaka_saburo.png" alt="田中 三郎" class="search-item-icon" style="object-fit: cover;">
+                        <div class="search-item-name">田中 三郎</div>
+                    </div>
+                </a>
+                <a href="20_car_detail_other.html" class="search-item">
+                    <img src="../../img/mycar/JohnDoe-mycar.jpg" alt="マイカー画像" class="search-item-img" style="object-fit: cover;">
+                    <div class="search-item-info">
+                        <img src="../../img/user/john_doe.jpg" alt="John Doe" class="search-item-icon" style="object-fit: cover;">
+                        <div class="search-item-name">John Doe</div>
+                    </div>
+                </a>
+                <a href="20_car_detail_other.html" class="search-item">
+                    <img src="../../img/mycar/MA-mycar.jpg" alt="マイカー画像" class="search-item-img" style="object-fit: cover;">
+                    <div class="search-item-info">
+                        <img src="../../img/user/ma.jpg" alt="M.A" class="search-item-icon" style="object-fit: cover;">
+                        <div class="search-item-name">M.A</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        
+    </div>
+
+    <!-- SP固定フッター -->
+    <nav class="footer-nav">
+        <a href="../home/06_home.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-house" style="color: var(--primary-color);"></i></div>
+            <span>HOME</span>
+        </a>
+
+        <a href="../album/21_album_list.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-camera" style="color: var(--primary-color);"></i></div>
+            <span>アルバム</span>
+        </a>
+
+        <a href="../board/26_category_list.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-comments" style="color: var(--primary-color);"></i></div>
+            <span>掲示板</span>
+        </a>
+
+        <a href="../search/18_search_top.html" class="footer-nav__item active">
+            <div class="footer-nav__icon"><i class="fa-solid fa-magnifying-glass" style="color: var(--primary-color);"></i></div>
+            <span>検索</span>
+        </a>
+        <a href="../member/07_mypage.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-user" style="color: var(--primary-color);"></i></div>
+            <span>マイページ</span>
+        </a>
+    </nav>
+</body>
+</html>

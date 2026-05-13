@@ -1,0 +1,108 @@
+/* css/search.css */
+.search-header {
+    padding: 16px;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.search-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.search-input {
+    flex-grow: 1;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--white);
+}
+
+.filter-bar {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    /* スクロールバー非表示 */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.filter-bar::-webkit-scrollbar {
+    display: none;
+}
+
+.filter-chip {
+    padding: 6px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    background-color: var(--white);
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.filter-chip.active {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+}
+
+.search-result-count {
+    padding: 16px 16px 8px;
+    font-size: 0.9rem;
+    color: var(--text-sub);
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background-color: var(--white);
+}
+
+.search-item {
+    position: relative;
+    aspect-ratio: 1/1;
+    background-color: #ddd;
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.search-item-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.search-item-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 24px 8px 8px;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+}
+
+.search-item-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #ccc;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.search-item-name {
+    font-size: 0.8rem;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

@@ -1,0 +1,387 @@
+/* ベースコンポーネント */
+html {
+    background-color: #f0f0f1;
+}
+
+body.bg-color {
+    max-width: 480px;
+    margin: 0 auto;
+    background-color: var(--bg-color, #fafafa);
+    position: relative;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    min-height: 100vh;
+}
+
+.container {
+    padding: 16px;
+    background-color: var(--white);
+    min-height: 100vh;
+}
+
+
+/* ヘッダー */
+.header {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header__title {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.hamburger {
+    width: 24px;
+    height: 12px; /* Narrower gap for 2 lines */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    z-index: 101;
+}
+
+.hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--white);
+    transition: all 0.3s ease-in-out;
+}
+
+/* 2本線が×印になるアニメーション */
+#drawer-check:checked + .hamburger span:nth-child(1) {
+    transform: translateY(5px) rotate(45deg);
+}
+
+#drawer-check:checked + .hamburger span:nth-child(2) {
+    transform: translateY(-5px) rotate(-45deg);
+}
+
+/* フッターナビゲーション (スマホ用固定) */
+.footer-nav {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    max-width: 480px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--white);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0;
+    z-index: 100;
+}
+
+.footer-nav__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 0.75rem;
+    color: #b0b0b0;
+}
+
+.footer-nav__icon {
+    font-size: 24px;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #b0b0b0; /* Default icon color */
+}
+
+.footer-nav__icon i {
+    color: inherit !important; /* Override inline styles and inherit from parent */
+}
+
+/* Base style for icons that may not have inline color */
+.footer-nav__item i {
+    color: #b0b0b0;
+}
+
+.footer-nav__item.active,
+.footer-nav__item.active i {
+    color: var(--primary-color) !important;
+}
+
+/* ボタン */
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 24px;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    border: none;
+    transition: opacity 0.3s;
+}
+
+.btn:hover {
+    opacity: 0.8;
+}
+
+.btn--primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn--secondary {
+    background-color: var(--white);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+}
+
+.btn--danger {
+    background-color: var(--error);
+    color: var(--white);
+}
+
+/* フォーム */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--text-main);
+}
+
+.form-input, .form-textarea, .form-select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 1rem;
+    background-color: var(--white);
+}
+
+.form-textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* タグ型ラベル */
+.tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: var(--white);
+    margin-left: 8px;
+    vertical-align: middle;
+    line-height: 1.4;
+}
+
+.tag--required {
+    background-color: var(--error);
+}
+
+.tag--optional {
+    background-color: #999;
+}
+
+/* セレクトボックスの共通調整 */
+select.form-select, 
+select.form-input, 
+select.admin-input {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%23666' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px !important;
+}
+
+
+/* ユーティリティ */
+.mt-1 { margin-top: 8px; }
+.mt-2 { margin-top: 16px; }
+.mt-3 { margin-top: 24px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }
+.mb-3 { margin-bottom: 24px; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-sm { font-size: 0.8rem; }
+
+/* 編集不可状態 */
+.bg-uneditable {
+    background-color: #f5f5f5 !important;
+    color: var(--text-sub);
+    cursor: not-allowed;
+}
+
+/* 選択モード時、お気に入りボタンを隠す */
+.is-selecting .fav-btn {
+    display: none !important;
+}
+.text-muted { color: var(--text-sub); }
+.text-primary { color: var(--primary-color); }
+
+/* ヘッダー戻るボタン */
+.header__back {
+    color: var(--white);
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+/* プレースホルダー画像 */
+.placeholder-img {
+    background-color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #999;
+    font-size: 0.9rem;
+}
+
+/* ドロワーメニュー */
+.drawer-menu {
+    position: fixed;
+    top: 64px;
+    left: -100%;
+    width: 250px;
+    height: calc(100vh - 64px);
+    background-color: var(--white);
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    visibility: hidden;
+    transition: left 0.3s ease, visibility 0s 0.3s;
+    z-index: 200;
+}
+#drawer-check {
+    display: none;
+}
+#drawer-check:checked ~ .drawer-menu {
+    visibility: visible;
+    transition: left 0.3s ease, visibility 0s 0s;
+    left: 0;
+}
+@media (min-width: 481px) {
+    .drawer-menu {
+        left: calc(50% - 240px - 250px);
+    }
+    #drawer-check:checked ~ .drawer-menu {
+        left: calc(50% - 240px);
+    }
+}
+.drawer-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.drawer-menu li a {
+    display: block;
+    padding: 16px;
+    border-bottom: 1px solid var(--border-color);
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: bold;
+}
+
+/* フローティングボタン */
+.floating-btn {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    text-decoration: none;
+    z-index: 100;
+}
+
+@media (min-width: 481px) {
+    .floating-btn {
+        right: auto;
+        left: calc(50% + 240px - 56px - 20px);
+    }
+}
+
+/* --- PC Responsive --- */
+.pc-nav {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    body.bg-color.pc-responsive {
+        max-width: 100%;
+        background-color: var(--white);
+    }
+    
+    .pc-responsive .header {
+        padding-left: max(16px, calc(50% - 512px + 16px));
+        padding-right: max(16px, calc(50% - 512px + 16px));
+    }
+    
+    .pc-responsive .container {
+        max-width: 1024px;
+        margin: 0 auto;
+        padding-bottom: 32px !important;
+        box-shadow: none;
+    }
+
+    .pc-responsive .pc-nav {
+        display: flex;
+        gap: 32px;
+        align-items: center;
+    }
+    .pc-responsive .pc-nav a {
+        color: var(--white);
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 1rem;
+        transition: opacity 0.3s;
+    }
+    .pc-responsive .pc-nav a:hover {
+        opacity: 0.8;
+    }
+    .pc-responsive .pc-nav a.active {
+        border-bottom: 2px solid var(--white);
+        padding-bottom: 4px;
+    }
+    
+    /* Hide smartphone footer on PC */
+    .pc-responsive .footer-nav {
+        display: none !important;
+    }
+    
+    /* Adjust drawer menu left position */
+    .pc-responsive .drawer-menu {
+        left: -250px;
+    }
+    .pc-responsive #drawer-check:checked ~ .drawer-menu {
+        left: max(0px, calc(50% - 512px));
+    }
+    
+    /* Adjust floating button position for wider body */
+    .pc-responsive .floating-btn {
+        left: calc(50% + 512px - 56px - 20px);
+    }
+}

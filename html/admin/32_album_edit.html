@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アルバム編集 - AMOC管理者</title>
+    <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="admin-body">
+
+    <!-- サイドバー -->
+    <div class="admin-sidebar">
+        <div class="admin-logo">AMOC 管理者</div>
+        <div class="admin-nav">
+            
+            
+            <div class="admin-nav-group">会員管理</div>
+            <a href="33_member_list.html">会員一覧</a>
+            <a href="37_application_list.html">入会申請一覧 <span class="admin-badge">3</span></a>
+            <a href="34_account_create.html">新規アカウント作成</a>
+            
+            <div class="admin-nav-group">アルバム管理</div>
+            <a href="31_album_create.html">アルバム新規作成</a>
+            <a href="#">アルバム一覧 (共通)</a>
+            
+            <div class="admin-nav-group">設定</div>
+            <a href="39_mail_settings.html">承認・却下メール設定</a>
+        </div>
+    </div>
+
+    <!-- メインコンテンツ -->
+    <div class="admin-main">
+        <div class="admin-header">
+            <div>こんにちは、管理者 さん</div>
+        </div>
+
+        <h1 class="admin-title">アルバムを編集</h1>
+
+        <div style="display: flex; gap: 20px;">
+            <div style="flex-grow: 1;">
+                <div class="admin-panel">
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">アルバム名 (=イベント名) <span style="color: #d63638;">*</span></label>
+                        <input type="text" class="admin-form-input" style="max-width: 100%; font-size: 1.2rem; padding: 12px;" value="2026 春季ツーリング in 軽井沢">
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">開催日</label>
+                        <input type="date" class="admin-form-input" style="max-width: 200px;" value="2026-04-15">
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">開催場所</label>
+                        <input type="text" class="admin-form-input" style="max-width: 100%;" value="軽井沢プリンスホテル">
+                    </div>
+
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">説明文</label>
+                        <textarea class="admin-form-textarea" style="max-width: 100%;">春の軽井沢ツーリングの思い出をアップロードしてください。</textarea>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+                    <div class="admin-panel-title">アップロード済み画像 (42枚)</div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 20px;">
+                        <div class="admin-placeholder-img" style="aspect-ratio: 1/1; position: relative;">
+                            img<span style="position: absolute; top: -5px; right: -5px; background: red; color: white; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; cursor: pointer;">×</span>
+                        </div>
+                        <div class="admin-placeholder-img" style="aspect-ratio: 1/1; position: relative;">
+                            img<span style="position: absolute; top: -5px; right: -5px; background: red; color: white; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; cursor: pointer;">×</span>
+                        </div>
+                        <div class="admin-placeholder-img" style="aspect-ratio: 1/1; position: relative;">
+                            img<span style="position: absolute; top: -5px; right: -5px; background: red; color: white; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; cursor: pointer;">×</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="width: 280px; flex-shrink: 0;">
+                <div class="admin-panel">
+                    <div class="admin-panel-title">更新</div>
+                    <div style="margin-bottom: 16px;">
+                        ステータス: <strong>公開済み</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <button type="button" class="admin-btn" style="color: #d63638;">ゴミ箱へ移動</button>
+                        <button type="button" class="admin-btn admin-btn-primary">更新</button>
+                    </div>
+                </div>
+
+                <div class="admin-panel">
+                    <div class="admin-panel-title">サムネイル画像</div>
+                    <div class="admin-placeholder-img" style="aspect-ratio: 16/9; margin-bottom: 12px; font-size: 0.8rem;">
+                        設定済み画像
+                    </div>
+                    <button type="button" class="admin-btn admin-btn-secondary" style="width: 100%; text-align: center;">画像を変更</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

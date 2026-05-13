@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>申請承認管理 - AMOC管理者</title>
+    <link rel="stylesheet" href="../../css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .approval-container {
+            display: block;
+        }
+        .status-badge, .status-select { 
+            padding: 4px 10px; 
+            border-radius: 20px; 
+            font-size: 0.75rem; 
+            font-weight: bold; 
+            display: inline-block; 
+            border: 1px solid transparent;
+            cursor: pointer;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+            text-align: center;
+        }
+        .status-select {
+            padding-right: 22px; /* 矢印スペース分を確保 */
+            text-align-last: center; /* テキストを中央寄せ */
+        }
+        .status-pending { background-color: #fee2e2; color: #e53e3e; border-color: #fecaca; }
+        .status-approved { background-color: #dcfce7; color: #166534; border-color: #bbf7d0; }
+        .status-rejected { background-color: #edf2f7; color: #718096; border-color: #e2e8f0; }
+        
+        /* プルダウンの矢印代わり */
+        .status-select-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+        .status-select-wrapper::after {
+            content: '▼';
+            font-size: 8px;
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body class="admin-body">
+
+    <!-- サイドバー -->
+    <div class="admin-sidebar">
+        <div class="admin-logo">AMOC 管理者</div>
+        <div class="admin-nav">
+            <div class="admin-nav-group">会員管理</div>
+            <a href="40_invite_mail.html">招待メール送信</a>
+            <a href="42_application_approval.html" class="active" style="display: none !important; justify-content: space-between; align-items: center;">
+                申請承認管理
+                <span id="pendingBadge" style="display: none; background-color: #e53e3e; color: white; border-radius: 50%; min-width: 18px; height: 18px; font-size: 0.7rem; justify-content: center; align-items: center; font-weight: bold; padding: 2px;">0</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- メインコンテンツ -->
+    <div class="admin-main">
+        <div class="admin-header">
+            <div>こんにちは、管理者 さん</div>
+        </div>
+
+        <h1 class="admin-title">
+            <i class="fa-solid fa-user-check"></i> 入会申請承認管理
+        </h1>
+
+        <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <span style="font-weight: bold; font-size: 0.9rem;">ステータスで絞り込み:</span>
+                <select id="statusFilter" class="admin-input" style="width: 150px; margin-bottom: 0;" onchange="renderTable()">
+                    <option value="all">すべて表示</option>
+                    <option value="pending">未承認</option>
+                    <option value="approved">承認済</option>
+                    <option value="rejected">却下</option>
+                </select>
+            </div>
+            <button id="bulkApproveBtn" onclick="bulkApprove()" class="admin-btn admin-btn-primary" style="background-color: #38a169; border-color: #38a169; opacity: 0.5; cursor: not-allowed;" disabled>選択した申請を一括承認する</button>
+        </div>
+
+        <div class="approval-container">
+            <!-- 一覧エリア -->
+            <div class="admin-panel" style="padding: 0; overflow: hidden;">
+                <table class="admin-table" style="border: none; table-layout: fixed; width: 100%;">
+                    <thead>
+                        <tr>
+                            <th style="width: 40px; text-align: center;"><input type="checkbox" id="selectAll" onclick="toggleSelectAll(this)"></th>
+                            <th style="width: 180px;">申請者名</th>
+                            <th style="width: 250px;">車種</th>
+                            <th style="width: 150px; text-align: center;">ステータス（変更可）</th>
+                            <th style="width: 180px;">申請日時</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicationTableBody">
+                        <!-- JSで動的に生成 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const carImages = [
+            '../../img/mycar/DB11-image1.jpg', '../../img/mycar/DB11-image2.jpg',
+            '../../img/mycar/DB11-image3.jpg', '../../img/mycar/DB11-image4.jpg',
+            '../../img/mycar/DB11-main.jpg', '../../img/mycar/JohnDoe-mycar.jpg',
+            '../../img/mycar/MA-mycar.jpg', '../../img/mycar/Vantage-image1.jpg',
+            '../../img/mycar/Vantage-image2.jpg', '../../img/mycar/Vantage-main.jpg',
+            '../../img/mycar/sato_jiro-mycar.jpg', '../../img/mycar/tanaka_saburo-mycar.jpg'
+        ];
+
+        const applications = [
+            { id: 1, name: '青山 剛志', email: 'aoyama@example.com', car: 'Vantage (2023)', date: '2026/03/25 10:15', status: 'pending' },
+            { id: 2, name: '佐藤 美香', email: 'mika.s@example.com', car: 'DB11 (2021)', date: '2026/03/24 15:30', status: 'approved' },
+            { id: 3, name: '田中 健一', email: 'ken.tanaka@example.com', car: 'DBS (2022)', date: '2026/03/24 09:45', status: 'rejected' },
+            { id: 4, name: '鈴木 一郎', email: 'ichiro@example.com', car: 'DBX (2023)', date: '2026/03/23 11:20', status: 'pending' },
+            { id: 5, name: '高橋 順子', email: 'junko.t@example.com', car: 'Vantage Roadster', date: '2026/03/22 14:05', status: 'approved' },
+            { id: 6, name: '伊藤 博', email: 'hiro.i@example.com', car: 'DB11 V8', date: '2026/03/21 16:40', status: 'pending' },
+            { id: 7, name: '渡辺 真理', email: 'mari.w@example.com', car: 'DB9', date: '2026/03/20 12:10', status: 'pending' },
+            { id: 8, name: '小林 誠', email: 'makoto@example.com', car: 'Vanquish', date: '2026/03/19 10:55', status: 'approved' },
+            { id: 9, name: '加藤 有希', email: 'yuki.k@example.com', car: 'Rapide S', date: '2026/03/18 09:30', status: 'rejected' },
+            { id: 10, name: '山口 達也', email: 'tatsuya@example.com', car: 'DB11 V12', date: '2026/03/17 08:20', status: 'pending' }
+        ];
+
+        // 各申請にランダム画像を割り当て
+        applications.forEach(app => {
+            app.img = carImages[Math.floor(Math.random() * carImages.length)];
+        });
+
+        function init() {
+            renderTable();
+            updateBadge();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('applicationTableBody');
+            const filterValue = document.getElementById('statusFilter').value;
+            
+            const filteredApps = applications.filter(app => {
+                if (filterValue === 'all') return true;
+                return app.status === filterValue;
+            });
+
+            tbody.innerHTML = filteredApps.map(app => {
+                const statusClass = app.status === 'approved' ? 'status-approved' : (app.status === 'rejected' ? 'status-rejected' : 'status-pending');
+                const isChecked = app.status === 'pending' ? '' : (app.status === 'approved' ? 'disabled' : '');
+                
+                return `
+                    <tr>
+                        <td style="text-align: center;">
+                            <input type="checkbox" class="app-checkbox" data-id="${app.id}" ${isChecked} onchange="handleCheckboxChange()">
+                        </td>
+                        <td>${app.name}</td>
+                        <td>${app.car}</td>
+                        <td style="text-align: center;">
+                            <div class="status-select-wrapper">
+                                <select class="status-select ${statusClass}" onchange="updateStatus(${app.id}, this.value)">
+                                    <option value="pending" ${app.status === 'pending' ? 'selected' : ''}>未承認</option>
+                                    <option value="approved" ${app.status === 'approved' ? 'selected' : ''}>承認済</option>
+                                    <option value="rejected" ${app.status === 'rejected' ? 'selected' : ''}>却下</option>
+                                </select>
+                            </div>
+                        </td>
+                        <td>${app.date}</td>
+                    </tr>
+                `;
+            }).join('');
+            
+            document.getElementById('selectAll').checked = false;
+            handleCheckboxChange();
+        }
+
+        function toggleSelectAll(checkbox) {
+            const checkboxes = document.querySelectorAll('.app-checkbox:not(:disabled)');
+            checkboxes.forEach(cb => cb.checked = checkbox.checked);
+            handleCheckboxChange();
+        }
+
+        function handleCheckboxChange() {
+            const checkedBoxes = document.querySelectorAll('.app-checkbox:checked');
+            const bulkBtn = document.getElementById('bulkApproveBtn');
+            if (checkedBoxes.length > 0) {
+                bulkBtn.disabled = false;
+                bulkBtn.style.opacity = '1';
+                bulkBtn.style.cursor = 'pointer';
+            } else {
+                bulkBtn.disabled = true;
+                bulkBtn.style.opacity = '0.5';
+                bulkBtn.style.cursor = 'not-allowed';
+            }
+        }
+
+        function bulkApprove() {
+            const selectedIds = Array.from(document.querySelectorAll('.app-checkbox:checked'))
+                                    .map(cb => parseInt(cb.getAttribute('data-id')));
+            
+            if (selectedIds.length === 0) return;
+
+            if (confirm(`選択した ${selectedIds.length} 件の申請を一括で承認してもよろしいですか？`)) {
+                selectedIds.forEach(id => {
+                    const app = applications.find(a => a.id === id);
+                    if (app) app.status = 'approved';
+                });
+                alert('一括承認が完了しました。');
+                renderTable();
+                updateBadge();
+            }
+        }
+
+        function updateBadge() {
+            const pendingCount = applications.filter(app => app.status === 'pending').length;
+            const badge = document.getElementById('pendingBadge');
+            if (badge) {
+                if (pendingCount > 0) {
+                    badge.textContent = pendingCount;
+                    badge.style.display = 'flex';
+                } else {
+                    badge.style.display = 'none';
+                }
+            }
+        }
+
+        function updateStatus(id, newStatus) {
+            const statusLabels = {
+                'pending': '未承認',
+                'approved': '承認済',
+                'rejected': '却下'
+            };
+            const statusLabel = statusLabels[newStatus];
+            if (confirm(`この申請を「${statusLabel}」に変更してもよろしいですか？`)) {
+                const app = applications.find(a => a.id === id);
+                app.status = newStatus;
+                renderTable();
+                updateBadge();
+            } else {
+                renderTable(); // キャンセル時はリロードして元の表示に戻す
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>

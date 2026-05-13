@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>画像拡大表示 - AMOC会員サイト</title>
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/common.css">
+    <link rel="stylesheet" href="../../css/album.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body style="margin: 0; background-color: #000;" onclick="showModalUI()" onmousemove="showModalUI()" ontouchstart="showModalUI()">
+    <div class="modal-overlay">
+        <div class="modal-header modal-ui-element" style="transition: opacity 0.3s ease;">
+            <a href="22_album_detail.html" style="color: white; text-decoration: none; font-size: 1.5rem;">×</a>
+            <div style="font-size: 0.9rem;"></div>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <!-- 画像を保存ボタン -->
+                <button onclick="saveImage()" style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.4); color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; cursor: pointer; display: flex; align-items: center; gap: 5px; backdrop-filter: blur(4px);">
+                    <i class="fa-solid fa-download"></i> 画像を保存
+                </button>
+            </div>
+        </div>
+        
+        <div class="modal-content" style="display: flex; justify-content: center; align-items: center; position: relative;" onclick="showModalUI()">
+            <button onclick="changeImage(-1); event.stopPropagation();" id="prev-btn" class="modal-ui-element" style="position: absolute; left: 16px; background: rgba(0,0,0,0.5); border: none; color: white; border-radius: 50%; width: 44px; height: 44px; font-size: 1.5rem; display: none; align-items: center; justify-content: center; z-index: 10; cursor: pointer; transition: opacity 0.3s ease;"><i class="fa-solid fa-chevron-left"></i></button>
+            <img id="main-image" src="../../img/album/xmas/image1.jpg" alt="画像拡大" style="width: 100%; max-height: 75vh; object-fit: contain;">
+            <button onclick="changeImage(1); event.stopPropagation();" id="next-btn" class="modal-ui-element" style="position: absolute; right: 16px; background: rgba(0,0,0,0.5); border: none; color: white; border-radius: 50%; width: 44px; height: 44px; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; z-index: 10; cursor: pointer; transition: opacity 0.3s ease;"><i class="fa-solid fa-chevron-right"></i></button>
+            <!-- お気に入りボタン (右下) -->
+            <button onclick="toggleModalFav(this)" class="modal-ui-element" style="position: absolute; bottom: 10px; right: 16px; background: rgba(0,0,0,0.45); border: none; color: #fff; width: 44px; height: 44px; border-radius: 50%; font-size: 1.3rem; cursor: pointer; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px); transition: transform 0.2s, background 0.2s, color 0.2s, opacity 0.3s ease; z-index: 20;">
+                <i class="fa-solid fa-heart"></i>
+            </button>
+        </div>
+        
+        <div class="modal-ui-element" style="padding: 16px; text-align: center; color: rgba(255,255,255,0.7); font-size: 0.9rem; transition: opacity 0.3s ease;">
+            <div style="margin-bottom: 8px; color: #FFD700; font-size: 1.1rem; display: flex; justify-content: center; align-items: center; gap: 4px;">
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+            </div>
+            <span id="counter-text">1 / 6</span>
+        </div>
+    </div>
+
+    <!-- 保存完了トースト -->
+    <div id="modal-toast" style="position:fixed; bottom: 80px; left:50%; transform:translateX(-50%) translateY(20px); background:rgba(30,30,30,0.92); color:#fff; padding:12px 24px; border-radius:24px; font-size:0.9rem; z-index:300; opacity:0; transition:opacity 0.3s, transform 0.3s; pointer-events:none; white-space:nowrap;"></div>
+
+    <script>
+        let modalUiTimeout = null;
+
+        function showModalUI() {
+            const uiElements = document.querySelectorAll('.modal-ui-element');
+            uiElements.forEach(el => {
+                if (el.style.display !== 'none') {
+                    el.style.opacity = '1';
+                    el.style.pointerEvents = 'auto';
+                }
+            });
+            hideModalUIAfterDelay();
+        }
+
+        function hideModalUI() {
+            const uiElements = document.querySelectorAll('.modal-ui-element');
+            uiElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.pointerEvents = 'none';
+            });
+        }
+
+        function hideModalUIAfterDelay() {
+            if (modalUiTimeout) clearTimeout(modalUiTimeout);
+            modalUiTimeout = setTimeout(hideModalUI, 1500);
+        }
+
+        // ページ読み込み時にUI表示タイマー開始
+        document.addEventListener('DOMContentLoaded', showModalUI);
+
+        const images = [
+            "../../img/album/xmas/image1.jpg",
+            "../../img/album/xmas/image2.jpg",
+            "../../img/album/xmas/image3.jpg",
+            "../../img/album/xmas/image4.jpg",
+            "../../img/album/xmas/image5.jpg",
+            "../../img/album/xmas/image6.jpg"
+        ];
+        let currentIndex = 0;
+
+        function changeImage(direction) {
+            currentIndex += direction;
+            if (currentIndex < 0) currentIndex = 0;
+            if (currentIndex >= images.length) currentIndex = images.length - 1;
+            
+            document.getElementById('main-image').src = images[currentIndex];
+            document.getElementById('counter-text').textContent = (currentIndex + 1) + ' / ' + images.length;
+            
+            document.getElementById('prev-btn').style.display = currentIndex > 0 ? 'flex' : 'none';
+            document.getElementById('next-btn').style.display = currentIndex < images.length - 1 ? 'flex' : 'none';
+            showModalUI();
+        }
+
+        function saveImage() {
+            const toast = document.getElementById('modal-toast');
+            toast.textContent = '保存完了';
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateX(-50%) translateY(0)';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) translateY(20px)';
+            }, 2500);
+        }
+
+        function toggleModalFav(btn) {
+            btn.classList.toggle('fav-active');
+            if (btn.classList.contains('fav-active')) {
+                btn.style.color = '#e53935';
+                btn.style.background = 'rgba(0, 0, 0, 0.55)';
+            } else {
+                btn.style.color = '#fff';
+                btn.style.background = 'rgba(0, 0, 0, 0.45)';
+            }
+        }
+    </script>
+    </script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOME - AMOC会員サイト</title>
+    <link rel="stylesheet" href="../../css/reset.css">
+    <link rel="stylesheet" href="../../css/variables.css">
+    <link rel="stylesheet" href="../../css/common.css">
+    <link rel="stylesheet" href="../../css/home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @media screen and (max-width: 768px) {
+            .header-left .header__title {
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-color pc-responsive">
+    <header class="header">
+        <div class="header-left" style="display: flex; align-items: center; gap: 16px;">
+            <input type="checkbox" id="drawer-check">
+            <label for="drawer-check" class="hamburger">
+                <span></span>
+                <span></span>
+            </label>
+            <nav class="drawer-menu">
+                <ul>
+                    <li><a href="../home/06_home.html"><i class="fa-solid fa-house" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>HOME</a></li>
+                    <li><a href="../album/21_album_list.html"><i class="fa-solid fa-camera" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>アルバム</a></li>
+                    <li><a href="../board/26_category_list.html"><i class="fa-solid fa-comments" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>掲示板</a></li>
+                    <li><a href="../search/18_search_top.html"><i class="fa-solid fa-magnifying-glass" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>検索</a></li>
+                <li><a href="../member/07_mypage.html"><i class="fa-solid fa-user" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>マイページ</a></li>
+                    <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSdr3CRaav_6of1nap0Kqz7N19qOx1hWRCr9FX1vVh30RVUd9A/viewform" target="_blank"><i class="fa-solid fa-envelope" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>お問い合わせ</a></li>
+                    <li><a href="../member/12_settings.html"><i class="fa-solid fa-gear" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>設定</a></li>
+                    <li><a href="../auth/01_login.html"><i class="fa-solid fa-right-from-bracket" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>ログアウト</a></li>
+                    <li><a href="https://amocj.org/" target="_blank"><i class="fa-solid fa-globe" style="color: var(--primary-color); width: 24px; text-align: center; margin-right: 8px;"></i>AMOC/J Webサイト</a></li>
+                </ul>
+            </nav>
+            <h1 class="header__title" style="font-size: 1.1rem; margin: 0;">AMOC/J Members</h1>
+        </div>
+
+        <!-- PC Navigation -->
+        <nav class="pc-nav">
+            <a href="../home/06_home.html" class="active">HOME</a>
+            <a href="../album/21_album_list.html">アルバム</a>
+            <a href="../board/26_category_list.html">掲示板</a>
+            <a href="../search/18_search_top.html">検索</a>
+            <a href="../member/07_mypage.html">マイページ</a>
+        </nav>
+
+        <div style="display: flex; gap: 16px; align-items: center;">
+            <a href="../home/16_notification.html" style="color: white; position: relative; text-decoration: none; font-size: 1.2rem;">
+                <i class="fa-solid fa-bell"></i>
+            </a>
+            
+        </div>
+    </header>
+
+    <div class="container" style="padding-bottom: 80px;">
+        
+        <div style="text-align: center; padding: 24px 0;">
+            <img src="../../img/logo.png" alt="AMOC/J Members Logo" style="max-height: 80px;">
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">お知らせ</h2>
+            <div class="news-list">
+                <a href="../home/18_notification_detail.html" class="news-item">
+                    <span class="news-date">今日 10:00</span>
+                    <span class="news-title">AMOC/J Xmasパーティー 2025 開催のお知らせ</span>
+                </a>
+                <a href="../home/18_notification_detail.html" class="news-item">
+                    <span class="news-date">昨日 15:30</span>
+                    <span class="news-title">第2回 合同ミーティング Winter Lunch Meeting 2026 参加者募集</span>
+                </a>
+            </div>
+            <div class="text-right mt-1">
+                <a href="17_event_notification.html" class="text-sm text-primary">お知らせ一覧へ →</a>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">最新のアルバム</h2>
+            <div class="card-grid">
+                <a href="../album/22_album_detail.html" class="card">
+                    <img src="../../img/album/xmas/thumbnail.jpg" alt="AMOC/J Xmasパーティー 2025イベントレポート" class="card-img" style="object-fit: cover;">
+                    <div class="card-body">
+                        <div class="card-title">AMOC/J Xmasパーティー 2025イベントレポート</div>
+                        <div class="card-meta">2026.01.07 更新</div>
+                    </div>
+                </a>
+                <a href="../album/22_album_detail.html" class="card">
+                    <img src="../../img/album/amocj_rrbocj_winter_lunch_meeting_2026.jpg" alt="AMOC/J & RRBOCJ 第2回 合同ミーティング Winter Lunch Meeting 2026のご案内" class="card-img" style="object-fit: cover;">
+                    <div class="card-body">
+                        <div class="card-title">AMOC/J & RRBOCJ 第2回 合同ミーティング Winter Lunch Meeting 2026のご案内</div>
+                        <div class="card-meta">2025.12.11 更新</div>
+                    </div>
+                </a>
+                <a href="../album/22_album_detail.html" class="card">
+                    <img src="../../img/album/general_meeting_2025_hakone.jpg" alt="General Meeting 2025 in ザ・プリンス箱根芦ノ湖イベントレポート" class="card-img" style="object-fit: cover;">
+                    <div class="card-body">
+                        <div class="card-title">General Meeting 2025 in ザ・プリンス箱根芦ノ湖イベントレポート</div>
+                        <div class="card-meta">2025.11.16 更新</div>
+                    </div>
+                </a>
+            </div>
+            <div class="text-right mt-1">
+                <a href="../album/21_album_list.html" class="text-sm text-primary">アルバム一覧へ →</a>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">最新のトピック</h2>
+            <div class="news-list">
+                <a href="../board/30_thread_detail.html" class="news-item">
+                    <span class="news-date">パーツ販売 | 3件のコメント</span>
+                    <span class="news-title">DB11用 純正ホイール譲ります</span>
+                </a>
+                <a href="../board/30_thread_detail.html" class="news-item">
+                    <span class="news-date">雑談 | 12件のコメント</span>
+                    <span class="news-title">次期モデルの噂について語りましょう</span>
+                </a>
+                <a href="../board/30_thread_detail.html" class="news-item">
+                    <span class="news-date">メンテナンス | 5件のコメント</span>
+                    <span class="news-title">車検費用の目安を教えてください</span>
+                </a>
+            </div>
+            <div class="text-right mt-1">
+                <a href="../board/26_category_list.html?tab=all" class="text-sm text-primary">トピック一覧へ →</a>
+            </div>
+        </div>
+
+        <div class="section pt-2" style="border-top: 1px solid var(--border-color); text-align: center;">
+            <a href="https://amocj.org/" target="_blank" class="btn btn--secondary mt-2">amocj.org へアクセス</a>
+            <p class="text-sm text-muted mt-1">※オーナーズクラブサイト</p>
+        </div>
+
+        
+    </div>
+
+    <!-- SP固定フッター -->
+    <nav class="footer-nav">
+        <a href="../home/06_home.html" class="footer-nav__item active">
+            <div class="footer-nav__icon"><i class="fa-solid fa-house" style="color: var(--primary-color);"></i></div>
+            <span>HOME</span>
+        </a>
+
+        <a href="../album/21_album_list.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-camera" style="color: var(--primary-color);"></i></div>
+            <span>アルバム</span>
+        </a>
+
+        <a href="../board/26_category_list.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-comments" style="color: var(--primary-color);"></i></div>
+            <span>掲示板</span>
+        </a>
+
+        <a href="../search/18_search_top.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-magnifying-glass" style="color: var(--primary-color);"></i></div>
+            <span>検索</span>
+        </a>
+        <a href="../member/07_mypage.html" class="footer-nav__item">
+            <div class="footer-nav__icon"><i class="fa-solid fa-user" style="color: var(--primary-color);"></i></div>
+            <span>マイページ</span>
+        </a>
+    </nav>
+</body>
+</html>

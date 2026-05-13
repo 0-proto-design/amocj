@@ -1,0 +1,192 @@
+/* css/admin.css */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&display=swap');
+
+body.admin-body {
+    background-color: #f0f0f1; /* WP管理画面風背景色 */
+    color: #3c434a;
+    font-size: 13px;
+    font-family: "Noto Serif JP", "Helvetica Neue", Arial, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* サイドバー */
+.admin-sidebar {
+    width: 160px;
+    background-color: #1d2327;
+    color: #fff;
+    flex-shrink: 0;
+    min-height: 100vh;
+}
+
+.admin-logo {
+    padding: 16px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #fff;
+    background-color: var(--primary-color, #17665e); /* メインカラー */
+    text-align: center;
+}
+
+.admin-nav {
+    padding-top: 10px;
+}
+
+.admin-nav a {
+    color: #a7aaad;
+    text-decoration: none;
+    display: block;
+    padding: 10px 12px;
+}
+
+.admin-nav a:hover, .admin-nav a.active {
+    color: #fff;
+    background-color: #2c3338;
+}
+
+.admin-nav-group {
+    margin-top: 16px;
+    padding-left: 12px;
+    font-size: 0.8rem;
+    color: #787c82;
+    text-transform: uppercase;
+}
+
+/* メインコンテンツ */
+.admin-main {
+    flex-grow: 1;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.admin-header {
+    background-color: #fff;
+    padding: 10px 20px;
+    margin: -20px -20px 20px;
+    border-bottom: 1px solid #c3c4c7;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.admin-title {
+    font-size: 23px;
+    font-weight: 400;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* パーツ・フォーム */
+.admin-panel {
+    background-color: #fff;
+    border: 1px solid #c3c4c7;
+    padding: 24px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.admin-panel-title {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #f0f0f1;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    border: 1px solid #c3c4c7;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.admin-table th, .admin-table td {
+    padding: 12px 10px;
+    text-align: left;
+    border-bottom: 1px solid #c3c4c7;
+}
+
+.admin-table th {
+    background-color: #f6f7f7;
+    font-weight: 600;
+}
+
+.admin-table tr:hover {
+    background-color: #f6f7f7;
+}
+
+.admin-btn {
+    display: inline-block;
+    padding: 6px 12px;
+    font-size: 13px;
+    line-height: normal;
+    border-radius: 3px;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid transparent;
+}
+
+.admin-btn-primary {
+    background-color: #2271b1;
+    color: #fff;
+    border-color: #2271b1;
+}
+
+.admin-btn-secondary {
+    background-color: #f6f7f7;
+    color: #2271b1;
+    border-color: #2271b1;
+}
+
+.admin-form-group {
+    margin-bottom: 20px;
+}
+
+.admin-form-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.admin-form-input {
+    width: 100%;
+    max-width: 600px;
+    padding: 8px 12px;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    box-sizing: border-box;
+}
+
+.admin-form-textarea {
+    width: 100%;
+    max-width: 800px;
+    padding: 8px 12px;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    min-height: 150px;
+    box-sizing: border-box;
+}
+
+.admin-badge {
+    background-color: #d63638;
+    color: #fff;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 11px;
+    margin-left: 4px;
+}
+
+/* プレースホルダー */
+.admin-placeholder-img {
+    background-color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #666;
+    border: 1px dashed #999;
+}
