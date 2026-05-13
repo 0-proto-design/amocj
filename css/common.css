@@ -319,8 +319,7 @@ select.admin-input {
 
 @media (min-width: 481px) {
     .floating-btn {
-        right: auto;
-        left: calc(50% + 240px - 56px - 20px);
+        right: calc(50% - 240px + 20px);
     }
 }
 
@@ -382,6 +381,6 @@ select.admin-input {
     
     /* Adjust floating button position for wider body */
     .pc-responsive .floating-btn {
-        left: calc(50% + 512px - 56px - 20px);
+        right: calc(50% - 512px + 20px);
     }
 }
